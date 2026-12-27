@@ -7,3 +7,7 @@
 | [Cyan Glow Explainer](cyan-glow-explainer/SKILL.md) | v1 | ဒေါင်လိုက် talking-head ရှင်းပြ/အရောင်း shorts: အသံတိတ်နေရာဖြတ်တဲ့ snap jump cut + 100/115% punch-in၊ စကားနဲ့ကွက်တိ cyan glow keyword + မြန်မာ pill၊ အပြာ/အဖြူ 3D motion b-roll၊ typewriter ending၊ corner logo။ Render code ပါတယ် |
 
 [၁၀ စက္ကန့် စမ်းထုတ်ရန်](../prompts/test-edit/README.md) · [အတည်ပြုပုံ](../prompts/review.md)
+
+## Required sound check
+
+Every preview and final requires audible SFX + instrumental BGM. Prefer newly created original audio. Otherwise use only authorized local assets verified for this use, keep license and attribution records, and never promise zero claims. Duck music under speech. Check both layers by ear and report the cue time and music source. If either is missing, mark the edit incomplete. [Mix instructions](../skills/ai-video-editor/references/audio.md).

@@ -42,3 +42,7 @@
 > Preview ရဲ့ 00:04 မှာ စကားစပြတ်နေတယ်။ မူရင်းဘက်က စကားမစခင် ၀.၂ စက္ကန့် ထပ်ယူပါ။ ကျန်တာ မပြောင်းပါနဲ့။
 
 AI က output အချိန်ကို source range နဲ့ ပြန်တိုက်ပြီး ပြင်ရပါမယ်။ ပြင်ပြီးရင် နောက်က caption နဲ့ audio sync တွေ ထပ်စစ်ပါ။
+
+## Required sound check
+
+Every preview and final requires audible SFX + instrumental BGM. Prefer newly created original audio. Otherwise use only authorized local assets verified for this use, keep license and attribution records, and never promise zero claims. Duck music under speech. Check both layers by ear and report the cue time and music source. If either is missing, mark the edit incomplete. [Mix instructions](audio.md).

@@ -15,6 +15,8 @@ TEST-EDIT 06-course-podcast v1
 Story — Keep complete explanations and useful examples. Remove unrelated chat and repeated takes. Preserve exceptions and speaker intent.
 Picture — Hold natural pauses, use J/L cuts and cutaways for visual continuity. Reveal a white topic card gradually at chapter changes.
 Sound / text — Use gentle EQ, compression and consistent room tone. Keep subtitles readable in two lines and avoid repetitive effects.
+Required audio — Use one very soft chapter-opening cue and a low, steady instrumental bed. Keep pauses and room tone natural.
+Every preview and final requires audible SFX + instrumental BGM. Prefer newly created original audio. Otherwise use only authorized local assets verified for this use, keep license and attribution records, and never promise zero claims. Duck music under speech. Check both layers by ear and report the cue time and music source. If either is missing, mark the edit incomplete.
 
 Keep the source aspect ratio unless requested otherwise. Adapt beat boundaries for complete speech. Use only available footage, preserve meaning and use original or cleared audio. Do not invent shots, claims or dialogue. Do not force filler or loops if the source is too short.
 Render 06-course-podcast-v1-preview.mp4 to private storage. Verify runtime within one frame of 10 seconds, review the joins and audio, then return the file, source ranges, actual effects and anything missing. If rendering or a defining effect is unavailable, clearly mark the test incomplete. A text plan alone is not a completed test.

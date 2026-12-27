@@ -17,6 +17,8 @@ TEST-EDIT 04-gold-glow v1
 Story — Keep the hook, explanation and example. Flag one short key phrase per idea.
 Picture — Ease between 100% and 108% framing at sentence boundaries. Fade in supporting footage and use a single highlight card for lists.
 Sound / text — Set supporting text in white, keywords in warm gold with subtle glow. Check spoken word timing against audio before animating.
+Required audio — Sync a soft shimmer to the first gold keyword. Use warm, sparse instrumental keys with a gentle pulse.
+Every preview and final requires audible SFX + instrumental BGM. Prefer newly created original audio. Otherwise use only authorized local assets verified for this use, keep license and attribution records, and never promise zero claims. Duck music under speech. Check both layers by ear and report the cue time and music source. If either is missing, mark the edit incomplete.
 
 Keep the source aspect ratio unless requested otherwise. Adapt beat boundaries for complete speech. Use only available footage, preserve meaning and use original or cleared audio. Do not invent shots, claims or dialogue. Do not force filler or loops if the source is too short.
 Render 04-gold-glow-v1-preview.mp4 to private storage. Verify runtime within one frame of 10 seconds, review the joins and audio, then return the file, source ranges, actual effects and anything missing. If rendering or a defining effect is unavailable, clearly mark the test incomplete. A text plan alone is not a completed test.

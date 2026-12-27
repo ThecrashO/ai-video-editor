@@ -88,9 +88,9 @@ Version 1. Used on seven finished vertical Burmese talking-head videos, 37 to 50
 - Contrast +12%, saturation -12%, slightly warm, teal in the shadows, oval vignette. The same on every video.
 
 ### 7. Ducked Music Bed
-- Original synthesised pad (Am-F-C-G, 84 BPM), so nothing to license. A riser and a low hit sit on each Orange Burn. No other sound effects.
+- Use the original synthesized pad at 84 BPM with a riser and low hit on each Orange Burn. With no burn, use one quiet opening accent. Do not double existing effects.
 - Set at -17 dB before ducking, so it sits about 20 dB under the voice. Fades in over 1.5 s and out over 2 s.
-- The user can supply their own track with `music.file`. Never add copyrighted music.
+- Every preview and final requires audible SFX + instrumental BGM. Prefer newly created original audio. Otherwise use only authorized local assets verified for this use, keep license and attribution records, and never promise zero claims. Duck music under speech. Check both layers by ear and report the cue time and music source. If either is missing, mark the edit incomplete. [Audio workflow](../../skills/ai-video-editor/references/audio.md). When using a custom bed, include the timed effect in the prepared track. A music-off render is an intermediate only.
 
 ### 8. Follow Click
 - Sits at 74% of the height, below the captions, with the face still visible.
@@ -127,5 +127,5 @@ Licences to check before commercial use: the MMS_FA alignment model and Remotion
 - [ ] Each b-roll matches the words under it and hides no punch-in
 - [ ] 3 or 4 burns at most, on topic turns
 - [ ] Burmese stacks correctly, no clipped marks or boxes
-- [ ] Music never competes with the voice
+- [ ] Verify an audible SFX at the intended moment and ducked BGM under the voice
 - [ ] Follow is clicked on the spoken word

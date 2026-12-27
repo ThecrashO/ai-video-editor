@@ -18,6 +18,9 @@ Video တစ်ဖိုင်နဲ့ စမ်းချင်တဲ့ပု�
 ```text
 TEST-EDIT · [ကိုယ်ပိုင်အမည်] v1
 ဒီ video ထဲက အကိုက်ညီဆုံးအပိုင်းတွေကို ရွေးပါ။ [ဖော်ပြချင်တဲ့အကြောင်း] ကို [လိုချင်တဲ့ပုံစံ] နဲ့ ၁၀ စက္ကန့် MP4 တစ်ခုတည်း စမ်းထုတ်ပါ။ [မပြောင်းချင်တဲ့အချက်] ကို ထိန်းထားပါ။ ပြီးရင် အမှန်တကယ်သုံးခဲ့တဲ့ cut, timing, text, color နဲ့ sound ကို မှတ်တမ်းပေးပါ။ လုပ်လို့မရတာ ရှင်းပြပါ။ Preview ပြပြီး ရပ်ပါ။ အတည်မပြုသေးရင် Style/Skill မလုပ်ပါနဲ့။
+Every preview and final requires audible SFX + instrumental BGM. Prefer newly created original audio. Otherwise use only authorized local assets verified for this use, keep license and attribution records, and never promise zero claims. Duck music under speech. Check both layers by ear and report the cue time and music source. If either is missing, mark the edit incomplete.
 ```
 
 [Review and save](../review.md)
+
+[Mix instructions](../../skills/ai-video-editor/references/audio.md).

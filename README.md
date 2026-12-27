@@ -4,6 +4,12 @@
 
 [စမ်းသုံးရန် Prompt ၈ ခု](prompts/test-edit/README.md) · [AI အတွက် လမ်းညွှန်](skills/ai-video-editor/SKILL.md) · [Download ZIP](https://github.com/ThecrashO/ai-video-editor/archive/refs/heads/main.zip)
 
+## SFX + BGM
+
+Preview နဲ့ Final တိုင်းမှာ စကားသံကို မဖုံးတဲ့ နောက်ခံတေးဂီတနဲ့ ရုပ်ပုံကိုက် အသံအထူးပြုလုပ်ချက် ထည့်ပါ။ အသစ်ဖန်တီးထားတဲ့ အသံတွေကို ဦးစားပေးပါ။ တခြားအသံသုံးရင် အသုံးပြုခွင့် စစ်ပါ။ Copyright claim လုံးဝမတက်ဘူးလို့ အာမမခံနိုင်ပါ။
+
+[Audio workflow & mixer](skills/ai-video-editor/references/audio.md) · [mix.py](skills/ai-video-editor/scripts/mix.py)
+
 ## အရင်ဆုံး ဒီလိုစမ်းပါ
 
 Video ကြည့်နိုင်ပြီး ဖိုင်ထုတ်ပေးနိုင်တဲ့ AI app မှာ ဒီ repo ကို ချိတ်ပါ။ Repo ဖတ်လို့မရရင် ZIP ဖြည်ပြီး လိုအပ်တဲ့ ဖိုင်တွေကို app က လက်ခံတဲ့နည်းနဲ့ တစ်ကြိမ်ပေးပါ။ နောက်တစ်ဆင့်မှာ ကိုယ့်ဗီဒီယိုကို AI app ထဲ ထည့်ပြီး ဒီလိုပြောပါ။
@@ -58,7 +64,7 @@ For editorial decisions, the agent writes source ranges in seconds to a private 
 python skills/ai-video-editor/scripts/render.py private/source.mp4 private/preview-v2.mp4 --plan private/plan.json
 ```
 
-The helper cuts and reorders sections with audio. It caps previews at ten seconds and does not pad short material. It does not run an AI model, apply a complete style, grade, animate, add captions or control Resolve. Those steps require an agent with suitable tools. A basic cut alone cannot validate a look that needs additional effects.
+The first pass is an intermediate. Finish it with the audio workflow above. The helper cuts and reorders sections with audio. It caps previews at ten seconds and does not pad short material. It does not run an AI model, apply a complete style, grade, animate, add captions or control Resolve. Those steps require an agent with suitable tools. A basic cut alone cannot validate a look that needs additional effects.
 
 ## Optional tools and tests
 

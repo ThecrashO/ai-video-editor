@@ -15,6 +15,8 @@ TEST-EDIT 01-viral-reel v1
 Story — Lead with an honest result or question. Keep one useful idea, remove false starts and finish with the payoff.
 Picture — Open on the strongest proof shot. Cut on completed phrases, alternate close and medium crops, and show the result again at the end.
 Sound / text — Use white captions with black outline, one yellow keyword per thought. Keep the voice forward and use one short opening whoosh at most.
+Required audio — One short airy whoosh on the opening hook only. Use a light, syncopated instrumental pulse with space for consonants.
+Every preview and final requires audible SFX + instrumental BGM. Prefer newly created original audio. Otherwise use only authorized local assets verified for this use, keep license and attribution records, and never promise zero claims. Duck music under speech. Check both layers by ear and report the cue time and music source. If either is missing, mark the edit incomplete.
 
 Keep the source aspect ratio unless requested otherwise. Adapt beat boundaries for complete speech. Use only available footage, preserve meaning and use original or cleared audio. Do not invent shots, claims or dialogue. Do not force filler or loops if the source is too short.
 Render 01-viral-reel-v1-preview.mp4 to private storage. Verify runtime within one frame of 10 seconds, review the joins and audio, then return the file, source ranges, actual effects and anything missing. If rendering or a defining effect is unavailable, clearly mark the test incomplete. A text plan alone is not a completed test.

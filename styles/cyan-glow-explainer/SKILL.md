@@ -18,7 +18,7 @@ This style is the fast one:
 - every pause is cut, and the framing switches hard between 100% and 115%;
 - one cyan keyword at a time;
 - blue and white 3D graphics;
-- voice only, no music;
+- original v1 was voice only. For new edits, place one soft digital tick on the first cyan keyword and duck a sparse original instrumental under the voice. Treat voice-only pipeline output as an intermediate.
 - a typewriter ending and a corner logo.
 
 ## The 7 parts
@@ -185,3 +185,5 @@ Helper code in `edit/`:
 - [ ] Correct name in the ending, CTA pill present
 - [ ] Logo top-right throughout
 - [ ] 2160x3840, 60 fps, about -16 LUFS
+
+- Every preview and final requires audible SFX + instrumental BGM. Prefer newly created original audio. Otherwise use only authorized local assets verified for this use, keep license and attribution records, and never promise zero claims. Duck music under speech. Check both layers by ear and report the cue time and music source. If either is missing, mark the edit incomplete. [Audio workflow](../../skills/ai-video-editor/references/audio.md).

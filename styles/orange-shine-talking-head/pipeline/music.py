@@ -1,4 +1,4 @@
-"""Ducked Music Bed: an original synthesised cinematic pad, so there is no copyright to clear.
+"""Ducked Music Bed: an original synthesised cinematic pad with timed sound effects.
 
 Am-F-C-G at 84 BPM: detuned pad, sub-bass pulse, a soft arpeggio once the hook is over, an airy
 noise bed, and a riser + low impact on every orange burn.
@@ -66,7 +66,7 @@ def make(cfg, plan):
     if m.get("file"):
         return resolve(cfg, m["file"])
     path = work(cfg, "music.wav")
-    st = synth(plan["duration"], plan["burns"])
+    st = synth(plan["duration"], plan["burns"] or [min(0.65, plan["duration"] / 2)])
     with wave.open(path, "w") as w:
         w.setnchannels(2)
         w.setsampwidth(2)

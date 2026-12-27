@@ -15,6 +15,8 @@ TEST-EDIT 03-speed-ramp v1
 Story — Keep action setup, movement and landing in order. Identify candidate action lines for manual review.
 Picture — Mark anticipation, peak movement and impact on the footage. Ease from 100% to 250%, slow at the peak, then settle at 100%. Use 50% only when capture fps is at least twice timeline fps or after reviewing interpolation.
 Sound / text — Keep dialogue at normal speed. Place a soft movement accent at acceleration, align the impact sound to the landing and check for optical flow artifacts.
+Required audio — Time a short movement sweep and a restrained landing accent to the action. Use a minimal rhythmic instrumental that follows the ramp.
+Every preview and final requires audible SFX + instrumental BGM. Prefer newly created original audio. Otherwise use only authorized local assets verified for this use, keep license and attribution records, and never promise zero claims. Duck music under speech. Check both layers by ear and report the cue time and music source. If either is missing, mark the edit incomplete.
 
 Keep the source aspect ratio unless requested otherwise. Adapt beat boundaries for complete speech. Use only available footage, preserve meaning and use original or cleared audio. Do not invent shots, claims or dialogue. Do not force filler or loops if the source is too short.
 Render 03-speed-ramp-v1-preview.mp4 to private storage. Verify runtime within one frame of 10 seconds, review the joins and audio, then return the file, source ranges, actual effects and anything missing. If rendering or a defining effect is unavailable, clearly mark the test incomplete. A text plan alone is not a completed test.

@@ -47,7 +47,9 @@ Keep the speaker's natural skin and the warm background. No creative grade is pa
 
 ## Sound
 
-Original voice only, cleaned: high-pass 80 Hz, light compression (3:1 at -20 dB), loudness -13 LUFS integrated, true peak ≤ -1.5 dBTP. Background music was not part of the approved version; if added, keep it well under the voice.
+Historical v1 used cleaned voice alone. For new edits retain the dialogue treatment (80 Hz high pass and light compression as appropriate), then add the required mix. Sync a soft shimmer to the first gold keyword. Use warm, sparse instrumental keys with a gentle pulse.
+
+Every preview and final requires audible SFX + instrumental BGM. Prefer newly created original audio. Otherwise use only authorized local assets verified for this use, keep license and attribution records, and never promise zero claims. Duck music under speech. Check both layers by ear and report the cue time and music source. If either is missing, mark the edit incomplete. [Audio workflow](../skills/ai-video-editor/references/audio.md).
 
 ## Parameters
 

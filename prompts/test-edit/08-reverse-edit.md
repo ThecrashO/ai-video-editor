@@ -15,6 +15,8 @@ TEST-EDIT 08-reverse-edit v1
 Story — Select a visually surprising outcome, then the setup and process. Keep narration in natural order.
 Picture — Preview the finished result, reverse only a clean action insert, then replay forward to reveal the method. Check hands and physics at the transition.
 Sound / text — Keep dialogue forward. Reverse an original movement sound only if useful and land on a natural sync point.
+Required audio — Use a reversed movement sweep into the forward reveal. Keep a quiet forward instrumental groove under the dialogue.
+Every preview and final requires audible SFX + instrumental BGM. Prefer newly created original audio. Otherwise use only authorized local assets verified for this use, keep license and attribution records, and never promise zero claims. Duck music under speech. Check both layers by ear and report the cue time and music source. If either is missing, mark the edit incomplete.
 
 Keep the source aspect ratio unless requested otherwise. Adapt beat boundaries for complete speech. Use only available footage, preserve meaning and use original or cleared audio. Do not invent shots, claims or dialogue. Do not force filler or loops if the source is too short.
 Render 08-reverse-edit-v1-preview.mp4 to private storage. Verify runtime within one frame of 10 seconds, review the joins and audio, then return the file, source ranges, actual effects and anything missing. If rendering or a defining effect is unavailable, clearly mark the test incomplete. A text plan alone is not a completed test.

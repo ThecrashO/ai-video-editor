@@ -15,6 +15,8 @@ TEST-EDIT 05-screen-tutorial v1
 Story — Preserve prerequisites, clicks, settings, warnings and the verified result. Remove repeated attempts only.
 Picture — Show before and after, then follow the cursor. Zoom into small controls and hold until the label is readable. Avoid covering menus.
 Sound / text — Use short step labels and clean voice audio. Add a click only for a meaningful action.
+Required audio — Place one soft click on the decisive on-screen action or a subtle title cue if no click is shown. Use unobtrusive instrumental plucks.
+Every preview and final requires audible SFX + instrumental BGM. Prefer newly created original audio. Otherwise use only authorized local assets verified for this use, keep license and attribution records, and never promise zero claims. Duck music under speech. Check both layers by ear and report the cue time and music source. If either is missing, mark the edit incomplete.
 
 Keep the source aspect ratio unless requested otherwise. Adapt beat boundaries for complete speech. Use only available footage, preserve meaning and use original or cleared audio. Do not invent shots, claims or dialogue. Do not force filler or loops if the source is too short.
 Render 05-screen-tutorial-v1-preview.mp4 to private storage. Verify runtime within one frame of 10 seconds, review the joins and audio, then return the file, source ranges, actual effects and anything missing. If rendering or a defining effect is unavailable, clearly mark the test incomplete. A text plan alone is not a completed test.

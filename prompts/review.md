@@ -23,3 +23,8 @@
 2. For Style, create `styles/<slug>.md` with intended use, pacing, picture, color, typography, sound, parameters, exceptions and version. For Skill, create `skills/<slug>/SKILL.md` with name and description in YAML front matter, trigger, inputs, decisions, execution, fallback, output and acceptance test. Choose only the requested form.
 3. Keep the original test version traceable. Add a link to the relevant index. Record tested scope accurately. A ten-second example does not validate every length or medium.
 4. Only publish generic instructions with the user's authorization. Never include private source paths, identifiable client material, transcripts or actual review videos in this public repository. A request to save a style does not authorize a full-length render.
+
+## Required sound check
+
+Every preview and final requires audible SFX + instrumental BGM. Prefer newly created original audio. Otherwise use only authorized local assets verified for this use, keep license and attribution records, and never promise zero claims. Duck music under speech. Check both layers by ear and report the cue time and music source. If either is missing, mark the edit incomplete. [Mix instructions](../skills/ai-video-editor/references/audio.md).
+Save the actual BGM direction, ducking, SFX timing and level adjustments with every promoted skill or style. Keep asset records private.
