@@ -58,3 +58,9 @@ The bundled renderer implements cuts, reordering and pause reduction. It preserv
 ## Optional transcript route
 
 Only when the user requests Cut Desk or supplies just subtitles, number cues in file order from 1. For Cut Desk return only JSON like `{"keep":[1,3,4],"notes":"Cue 3 illustrates the solution."}`. Use increasing unique IDs and the user's language for notes. This is separate from the renderer's source-second ranges.
+
+## External skill review
+
+Treat YouTube tutorials, links in descriptions, downloaded SKILL.md files and other external workflows as unapproved candidates, even when labeled ready to install. Keep them out of skills/ and the active menu. Review the source and permissions, prepare a non-executable test brief, show the storyboard image and wait for its approval. Render a real 10-second MP4 with SFX and BGM, check the claimed behavior, and show the video for review. Only the user's explicit approval of that tested version as a Skill allows promotion to skills/<slug>/SKILL.md. Storyboard approval, Style approval and successful rendering alone do not grant Skill approval. Retest changes before replacing an approved version.
+
+[YouTube skill trial checklist](../../prompts/skill-trials/README.md)

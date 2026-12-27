@@ -36,3 +36,9 @@ For every new style or changed look, including custom references, start in TEST-
 
 Every preview and final requires audible SFX + instrumental BGM. Prefer newly created original audio. Otherwise use only authorized local assets verified for this use, keep license and attribution records, and never promise zero claims. Duck music under speech. Check both layers by ear and report the cue time and music source. If either is missing, mark the edit incomplete. [Mix instructions](../skills/ai-video-editor/references/audio.md).
 Save the actual BGM direction, ducking, SFX timing and level adjustments with every promoted skill or style. Keep asset records private.
+
+## External skill review
+
+Treat YouTube tutorials, links in descriptions, downloaded SKILL.md files and other external workflows as unapproved candidates, even when labeled ready to install. Keep them out of skills/ and the active menu. Review the source and permissions, prepare a non-executable test brief, show the storyboard image and wait for its approval. Render a real 10-second MP4 with SFX and BGM, check the claimed behavior, and show the video for review. Only the user's explicit approval of that tested version as a Skill allows promotion to skills/<slug>/SKILL.md. Storyboard approval, Style approval and successful rendering alone do not grant Skill approval. Retest changes before replacing an approved version.
+
+[YouTube skill trial checklist](skill-trials/README.md)
