@@ -8,6 +8,8 @@ STYLE AND STORYBOARD — On a new video upload, first ask the user to choose an 
 
 Show a numbered storyboard IMAGE based on this footage, with source moments, output times, framing, action, caption placement, transitions, SFX and BGM cues. Use private stills or faithful illustrations. For a 10-second test use 0–2, 2–5, 5–8 and 8–10 seconds. Ask whether to revise or approve this version, then stop. Text alone is insufficient. For revisions, keep unchanged panels, show the updated image as v2, v3, etc., and wait again. A style or source change invalidates approval. Render only after the user approves the latest image. Deliver the agreed MP4 with SFX and BGM. TEST-EDIT stays 10 seconds. Keep client media and boards private.
 
+For every new style or changed look, including custom references, start in TEST-EDIT. Storyboard approval authorizes only a 10-second test MP4 with SFX and BGM. Show that actual test and wait for the user to review it and explicitly approve that exact version as a Style. Until then keep it in prompts/test-edit/ and out of the approved style menu and styles/. For revisions, repeat storyboard approval and render a new test. Keep any previously approved version intact. Using an existing approved style unchanged does not require reapproval of the style.
+
 ပေးထားတဲ့ video တစ်ဖိုင်ကို ကိုယ်တိုင်ကြည့်ပြီး အသံရှိရင် နားထောင်ပါ။ Product Commercial ပုံစံကို စမ်းကြည့်ဖို့ ၁၀ စက္ကန့် MP4 တစ်ဖိုင်ပဲ ထုတ်ပေးပါ။ SRT နဲ့ JSON ကို ကျွန်တော့်ဆီက မတောင်းပါနဲ့။ မူရင်းဖိုင် မပြောင်းပါနဲ့။
 
 အောက်ကအချိန်တွေက output timeline အတွက်ပါ။ မူရင်းထဲက အကောင်းဆုံးအပိုင်းတွေကို လိုက်ရွေးပါ။

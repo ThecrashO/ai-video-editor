@@ -11,6 +11,8 @@ On a new video upload, first ask the user to choose an editing style and wait. O
 
 Show a numbered storyboard IMAGE based on this footage, with source moments, output times, framing, action, caption placement, transitions, SFX and BGM cues. Use private stills or faithful illustrations. For a 10-second test use 0–2, 2–5, 5–8 and 8–10 seconds. Ask whether to revise or approve this version, then stop. Text alone is insufficient. For revisions, keep unchanged panels, show the updated image as v2, v3, etc., and wait again. A style or source change invalidates approval. Render only after the user approves the latest image. Deliver the agreed MP4 with SFX and BGM. TEST-EDIT stays 10 seconds. Keep client media and boards private.
 
+For every new style or changed look, including custom references, start in TEST-EDIT. Storyboard approval authorizes only a 10-second test MP4 with SFX and BGM. Show that actual test and wait for the user to review it and explicitly approve that exact version as a Style. Until then keep it in prompts/test-edit/ and out of the approved style menu and styles/. For revisions, repeat storyboard approval and render a new test. Keep any previously approved version intact. Using an existing approved style unchanged does not require reapproval of the style.
+
 **In one line:** a fast talking head with no pauses that snaps between wide and close. One cyan glowing keyword at a time and blue-and-white 3D graphics appear exactly on the word being said.
 
 Use for talking-head explainers and sales shorts (Reels / TikTok / Shorts), 30-55 s. Typical speech is Burmese with English product or app terms, explaining how something works or what to check before buying.

@@ -1,5 +1,12 @@
 # Approved styles
 
+### Style အသစ်အတွက် အတည်ပြုချက် ၂ ဆင့်
+
+1. **Storyboard ပုံကို အတည်ပြုရင်** SFX နဲ့ BGM ပါတဲ့ ၁၀ စက္ကန့် Test MP4 ကိုပဲ ထုတ်ပါ။
+2. **Test MP4 ကြည့်ပြီး “ဒီဗားရှင်းကို Style အဖြစ် အတည်ပြုတယ်” လို့ ပြောမှ** အဲဒီဗားရှင်းကို `styles/` ထဲသိမ်းပြီး Style ရွေးစရာစာရင်းမှာ ထည့်ပါ။
+
+ပြင်ချင်ရင် Storyboard အသစ်ကို အရင်ပြပြီး Test ထပ်ထုတ်ပါ။ အတည်ပြုထားပြီးသား Style ကို မပြောင်းဘဲ ပြန်သုံးရင် Style အဖြစ် ထပ်မံအတည်ပြုစရာ မလိုပါ။
+
 | Style | Version | သုံးရန် |
 | --- | --- | --- |
 | [Gold Glow Talking Head](gold-glow-talking-head.md) | v1 | ဒေါင်လိုက် talking-head shorts: smooth zoom၊ စကားနဲ့ကိုက်တဲ့ ရွှေရောင် glow keyword၊ fade b-roll၊ highlight card၊ corner logo |

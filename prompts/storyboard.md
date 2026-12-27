@@ -7,6 +7,13 @@
 3. **ပုံပေါ်မှာ ပြင်ပါ။** ဥပမာ “အကွက် ၂ ကို အနီးကပ်ပြပါ။ ကျန်တာထားပါ” လို့ ပြောရင် Storyboard v2 ပြန်ဆွဲပေးပါမယ်။ နောက်ဆုံးပုံကို အတည်မပြုမချင်း ဗီဒီယို မထုတ်ပါဘူး။
 4. **အတည်ပြုပြီးမှ MP4 ထုတ်ပါ။** “ဒီပုံအတိုင်း ထုတ်ပေးပါ” လို့ ပြောရင် သတ်မှတ်ထားတဲ့ကြာချိန်အတိုင်း SFX နဲ့ BGM ပါတဲ့ MP4 ထုတ်ပါမယ်။ TEST-EDIT ဆိုရင် ၁၀ စက္ကန့်ပဲ ထုတ်ပါမယ်။
 
+### Style အသစ်အတွက် အတည်ပြုချက် ၂ ဆင့်
+
+1. **Storyboard ပုံကို အတည်ပြုရင်** SFX နဲ့ BGM ပါတဲ့ ၁၀ စက္ကန့် Test MP4 ကိုပဲ ထုတ်ပါ။
+2. **Test MP4 ကြည့်ပြီး “ဒီဗားရှင်းကို Style အဖြစ် အတည်ပြုတယ်” လို့ ပြောမှ** အဲဒီဗားရှင်းကို `styles/` ထဲသိမ်းပြီး Style ရွေးစရာစာရင်းမှာ ထည့်ပါ။
+
+ပြင်ချင်ရင် Storyboard အသစ်ကို အရင်ပြပြီး Test ထပ်ထုတ်ပါ။ အတည်ပြုထားပြီးသား Style ကို မပြောင်းဘဲ ပြန်သုံးရင် Style အဖြစ် ထပ်မံအတည်ပြုစရာ မလိုပါ။
+
 ### ပထမဆုံး မေးမယ့်မေးခွန်း
 
 ဒီ Video ကို ဘယ် Style နဲ့ တည်းဖြတ်ချင်ပါသလဲ။
@@ -21,6 +28,8 @@
 On a new video upload, first ask the user to choose an editing style and wait. Offer Gold Glow, Orange Shine, Cyan Glow, a test prompt such as Viral Reel, or a custom reference. A style or TEST-EDIT explicitly selected in the current brief counts as the choice. Never infer the choice from a previous project. Only after selection, watch the actual footage and check available audio. If the source cannot be inspected, explain the blocker instead of inventing shots.
 
 Show a numbered storyboard IMAGE based on this footage, with source moments, output times, framing, action, caption placement, transitions, SFX and BGM cues. Use private stills or faithful illustrations. For a 10-second test use 0–2, 2–5, 5–8 and 8–10 seconds. Ask whether to revise or approve this version, then stop. Text alone is insufficient. For revisions, keep unchanged panels, show the updated image as v2, v3, etc., and wait again. A style or source change invalidates approval. Render only after the user approves the latest image. Deliver the agreed MP4 with SFX and BGM. TEST-EDIT stays 10 seconds. Keep client media and boards private.
+
+For every new style or changed look, including custom references, start in TEST-EDIT. Storyboard approval authorizes only a 10-second test MP4 with SFX and BGM. Show that actual test and wait for the user to review it and explicitly approve that exact version as a Style. Until then keep it in prompts/test-edit/ and out of the approved style menu and styles/. For revisions, repeat storyboard approval and render a new test. Keep any previously approved version intact. Using an existing approved style unchanged does not require reapproval of the style.
 
 ## စမ်းခိုင်းရန်
 
