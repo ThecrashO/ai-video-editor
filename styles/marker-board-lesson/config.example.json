@@ -1,0 +1,35 @@
+{
+  "video": "raw.mp4",
+  "output": "edited.mp4",
+  "workdir": "work",
+  "fps": 30,
+  "duration": 10,
+
+  "segments": [[92.21, 93.63], [98.93, 106.42]],
+  "board_at": 98.93,
+  "face_crop": [63, 155, 400],
+
+  "marks": [
+    {"at": 92.33, "on": "video", "draw": "text", "t": "ငွေရှာမယ်", "x": 300, "y": 250, "size": 150, "rot": -4, "for": 0.5},
+    {"at": 93.11, "on": "video", "draw": "line", "from": [80, 372], "via": [300, 342], "to": [540, 340], "color": "blue", "width": 15, "for": 0.25},
+    {"at": 93.01, "on": "video", "draw": "coin", "x": 170, "y": 590, "color": "green"},
+
+    {"at": 99.44, "draw": "arrow", "from": [410, 1165], "via": [380, 1010], "to": [256, 936]},
+    {"at": 99.64, "draw": "arrow", "from": [672, 1165], "via": [700, 1010], "to": [824, 936]},
+    {"at": 100.31, "draw": "text", "t": "ဘယ်တစ်ခုကို ရွေးမလဲ?", "x": 540, "y": 245, "size": 108, "for": 0.75},
+    {"at": 101.06, "draw": "line", "from": [150, 346], "via": [380, 326], "to": [620, 338], "color": "blue"},
+
+    {"at": 101.67, "draw": "text", "t": "Awareness", "x": 270, "y": 868, "color": "green"},
+    {"at": 101.79, "draw": "megaphone", "x": 210, "y": 600, "color": "green"},
+    {"at": 102.53, "draw": "crowd", "x": 456, "y": 590, "color": "green"},
+
+    {"at": 103.69, "draw": "text", "t": "Brand", "x": 810, "y": 868, "color": "red", "for": 0.28},
+    {"at": 103.74, "draw": "shield", "x": 812, "y": 600, "color": "red"},
+    {"at": 104.03, "draw": "crack", "x": 812, "y": 600, "color": "red"},
+    {"at": 105.07, "draw": "text", "t": "ထိခိုက်မှာ စိုးရိမ်", "x": 812, "y": 404, "size": 66, "color": "red", "for": 0.42},
+    {"at": 105.83, "draw": "question", "x": 540, "y": 1040, "color": "blue"}
+  ],
+  "tap": 106.18,
+
+  "audio": {"voice_lufs": -15.8, "music_db": -14, "marker_db": -12, "music_file": null}
+}
