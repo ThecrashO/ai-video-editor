@@ -1,0 +1,38 @@
+{
+  "video": "raw.mp4",
+  "output": "edited.mp4",
+  "workdir": "work",
+  "fps": 30,
+  "duration": 10,
+
+  "segments": [[39.36, 47.28], [110.20, 111.92]],
+  "gap": 0.12,
+
+  "scenes": [
+    {"art": "trend", "at": 39.36, "marks": [39.68]},
+    {"art": "consumer", "at": 40.72, "marks": [42.18]},
+    {"art": "creator", "at": 43.28, "marks": [46.34]},
+    {"art": "pattern", "at": 47.08, "marks": [110.25, 110.95, 111.46]}
+  ],
+
+  "captions": [
+    {"at": 39.68, "kind": "key", "text": "Trend"},
+    {"at": 39.88, "kind": "line", "text": "တစ်ခု ဖြစ်လာပြီဆိုရင်"},
+    {"at": 40.72, "kind": "avoid", "text": "စားသုံးသူ"},
+    {"at": 41.34, "kind": "line", "text": "အနေနဲ့ မနေဘဲ"},
+    {"at": 43.28, "kind": "key", "text": "ဖန်တီးသူ"},
+    {"at": 43.66, "kind": "line", "text": "အနေနဲ့ ပြောင်းလိုက်မယ်ဆိုရင်"},
+    {"at": 46.34, "kind": "line", "text": "ငွေရှာလို့ ရတယ်"},
+    {"at": 110.25, "kind": "avoid", "text": "Copy မယူဘဲ"},
+    {"at": 110.95, "kind": "key", "text": "Pattern ကိုပဲ ယူမယ်"}
+  ],
+
+  "sfx": [
+    {"at": 39.68, "sound": "pop"}, {"at": 40.72, "sound": "soft_pop"}, {"at": 42.18, "sound": "cross"},
+    {"at": 43.28, "sound": "soft_pop"}, {"at": 46.34, "sound": "coin"}, {"at": 47.06, "sound": "whoosh"},
+    {"at": 110.51, "sound": "cross"}, {"at": 110.95, "sound": "pop"}, {"at": 111.46, "sound": "tick_pop"}
+  ],
+
+  "face": {"shift_up": 385, "center": [640, 840], "zoom": 0.045},
+  "audio": {"voice_lufs": -16.5, "music_db": -15, "sfx_db": -13, "music_file": null}
+}

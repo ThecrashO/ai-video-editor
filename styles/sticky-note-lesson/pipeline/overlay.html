@@ -1,0 +1,78 @@
+<!doctype html><meta charset=utf8><title>Sticky Note Lesson overlay</title><style>
+@font-face{font-family:MM;src:url(../fonts/NotoSansMyanmar-Bold.ttf)}
+@font-face{font-family:PX;src:url(../fonts/Poppins-ExtraBold.ttf)}
+*{box-sizing:border-box;margin:0}
+.n{display:inline-block;padding:20px 34px 20px;line-height:1.55;box-shadow:0 10px 0 rgba(34,48,79,.16);background:#fff}
+.n.key{background:#FFD23F;font-size:84px;padding:14px 40px;transform:rotate(-2deg);margin-top:-8px}
+.n.avoid{background:#FF9CC0}
+body{background:transparent;width:1080px;height:1920px;overflow:hidden}
+#panel{position:absolute;left:0;width:1080px;height:1980px;background:#FFF4DC;border-top:14px solid #fff;overflow:hidden}
+.c{position:absolute;left:0;width:1080px;text-align:center;font:700 62px/1 PX,MM;color:#22304F;white-space:nowrap}.c .n{transform:none;margin:0}</style>
+<div id=panel></div><div id=caps></div><script src=art.js></script><script>
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)), P=(t,a,d)=>cl((t-a)/d);
+const io=x=>x<.5?4*x**3:1-(-2*x+2)**3/2, out=x=>1-(1-x)**3, back=(x,k=1.7)=>{x-=1;return 1+(k+1)*x**3+k*x*x};
+const pop=(t,a,d=.32)=>t<a?0:back(P(t,a,d));
+// group scaled/rotated around (cx,cy)
+const G=(cx,cy,s,b,{r=0,dx=0,dy=0,o=1}={})=>s<=.001||o<=0?'':`<g opacity="${o}" transform="translate(${cx+dx} ${cy+dy}) rotate(${r}) scale(${s}) translate(${-cx} ${-cy})">${b}</g>`;
+const osc=(t,f,a,p=0)=>Math.sin(t*2*Math.PI*f+p)*a;
+const draw=(d,c,w,p)=>p<=0?'':`<path d="${d}" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="${1-p}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const X=(x,y,r,w,t,a)=>t<a?'':draw(`M${x-r} ${y-r}L${x+r} ${y+r}`,C.coral,w,out(P(t,a,.13)))+(t<a+.13?'':draw(`M${x+r} ${y-r}L${x-r} ${y+r}`,C.coral,w,out(P(t,a+.13,.13))));
+// Scenes. t = output time, s = scene start, marks = output times of the words that trigger a beat.
+//   trend    [rise]            two people, a phone and an arrow that climbs
+//   consumer [cross]           someone scrolling on a sofa, crossed out on the mark
+//   creator  [earn]            the same person filming at a desk, coins on the mark
+//   pattern  [copy, pat, ok]   FULL SCREEN: copying crossed out, then pattern -> own video, tick
+// To add one: write a function here with the parts in art.js. Panel scenes are 1080x720, full ones 1080x1920.
+const A={
+trend(t,s,[rise]){const u=t; const bob=osc(u,.9,6);
+ return `<circle cx="540" cy="450" r="330" fill="${C.sky}"/><rect y="668" width="1080" height="60" fill="${C.teal}"/>`
+ +G(185,668,1,`${torso(185,470,C.pink,170,200)}${arm('M250 545Q300 590 312 520',C.pink)}${phone(318,480,10)}${hand(312,512)}${head(185,396,{hair:'long',look:1,tilt:osc(u,.9,4)})}`,{dy:bob})
+ +G(895,668,1,`${torso(895,470,C.ink,170,200)}${arm('M830 545Q780 590 768 520',C.ink)}${phone(762,480,-10)}${hand(768,512)}${head(895,396,{look:-1,mood:'big',tilt:osc(u,.9,4,2)})}`,{dy:-bob})
+ +`<rect x="408" y="190" width="264" height="478" rx="42" fill="${C.ink}"/><rect x="428" y="214" width="224" height="430" rx="26" fill="#fff"/>`
+ +G(540,527,.94+.06*pop(t,rise),`<rect x="446" y="430" width="188" height="194" rx="18" fill="${C.sun}"/><g transform="translate(540 527)"><circle r="46" fill="${C.ink}"/>${play(.9)}</g>`)
+ +draw('M452 392L512 330 552 360 690 196',C.coral,26,io(P(t,rise,.42)))
+ +G(690,196,pop(t,rise+.36,.24),`<path d="M628 182L716 164 708 256Z" fill="${C.coral}" stroke="${C.coral}" stroke-width="14" stroke-linejoin="round"/>`)
+ +[[360,300,1.3,rise+.13,C.pink],[312,240,.8,rise+.28,C.coral],[770,320,1,rise+.38,C.pink]].map(([x,y,s,a,c])=>G(x,y,pop(t,a),heart(x,y,s,c),{dy:-40*P(t,a,1.2)})).join('')},
+consumer(t,s,[cross]){const u=t-s,sad=t>cross,k=u*110%66;
+ return `<circle cx="560" cy="430" r="320" fill="#F3DDE6"/><rect y="668" width="1080" height="60" fill="#D9A9BC"/>
+ <rect x="250" y="350" width="560" height="250" rx="70" fill="${C.pink}"/><rect x="200" y="450" width="120" height="210" rx="50" fill="#E2558A"/><rect x="740" y="450" width="120" height="210" rx="50" fill="#E2558A"/><rect x="300" y="560" width="470" height="100" rx="30" fill="#E2558A"/>
+ ${arm('M480 590H640Q684 590 688 646',C.ink,58)}<rect x="660" y="636" width="96" height="34" rx="17" fill="#fff"/>
+ ${torso(450,400,'#7C8AA8',180,210)}${arm('M520 470Q590 540 600 470','#7C8AA8',38)}${phone(610,428,12,1.25)}${hand(600+osc(u,1.6,3),462+osc(u,1.6,8))}${head(462,330+osc(u,.5,3),{look:1,mood:'flat',tilt:10+3*out(P(t,s,1.4))})}`
+ +[0,1,2].map(i=>{const p=((u*.75+i/3)%1);return sad?'':G(690,350,.9,heart(690+i*14,350,.8,i%2?C.coral:C.pink),{dy:60-150*p,o:Math.sin(Math.PI*p)})}).join('')
+ +X(911,309,73,34,t,cross)},
+creator(t,s,[earn]){const u=t-s,e=t-earn;
+ const co=[[790,392,44],[884,312,54],[778,252,38],[956,420,36],[912,182,32]];
+ return `<circle cx="540" cy="430" r="330" fill="${C.sky}"/><rect y="668" width="1080" height="60" fill="${C.teal}"/>
+ <path d="M236 668L286 360 336 668" fill="none" stroke="${C.ink}" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>`
+ +G(286,284,1,`<circle cx="286" cy="284" r="${122+8*(.5+osc(u,.8,.5))}" fill="${C.sun}" opacity="${.28*P(t,s+.35,.2)}"/><circle cx="286" cy="284" r="98" fill="none" stroke="${C.sun}" stroke-width="28"/>${phone(286,284,0,1.5)}<circle cx="318" cy="238" r="9" fill="${C.coral}" opacity="${u%1<.6?1:.15}"/>`)
+ +`${torso(560,410,C.ink,200,210)}<path d="M524 412Q560 462 596 412" fill="none" stroke="#3B4C74" stroke-width="16" stroke-linecap="round"/>`
+ +(()=>{const w=osc(u,1.5,16);return arm(`M482 486Q${420+w/2} 500 ${426+w} 420`,C.ink,42)+hand(426+w,404)})()
+ +`${arm('M640 490Q690 550 640 582',C.ink,42)}${head(560,330+(e>0?-14*Math.sin(Math.PI*P(t,earn,.35)):osc(u,.8,3)),{look:-1,mood:'big',tilt:-4+osc(u,.6,3)})}
+ <rect x="410" y="596" width="560" height="34" rx="14" fill="${C.wood}"/><rect x="440" y="626" width="26" height="46" fill="#B8733A"/><rect x="914" y="626" width="26" height="46" fill="#B8733A"/>
+ <path d="M650 596L676 474Q680 460 694 460H846Q862 460 858 476L834 596Z" fill="#fff"/><g transform="translate(756 528) scale(${1+.1*Math.max(0,osc(u,1,1))})"><circle r="30" fill="${C.coral}"/>${play(.55)}</g>`
+ +co.map(([x,y,r],i)=>{const a=earn+i*.07,p=out(P(t,a,.38));return t<a?'':`<g transform="translate(${756+(x-756)*p} ${500+(y-500)*p+osc(t,1,5,i)}) scale(${(.3+.7*back(P(t,a,.38)))*Math.max(.25,Math.abs(Math.cos(P(t,a,.5)*Math.PI*2)))} ${.3+.7*back(P(t,a,.38))})">${coin(0,0,r)}</g>`}).join('')},
+pattern(t,s,[copy,pat,ok]){const v=(x,r)=>card(x,520,300,400,C.pink,`<circle cy="-40" r="66" fill="#fff"/><g transform="translate(4 -40)">${play(1.1,C.pink)}</g><rect x="-100" y="80" width="200" height="26" rx="13" fill="#fff"/><rect x="-100" y="126" width="130" height="26" rx="13" fill="#FFC4DA"/>`,r);
+ const q=out(P(t,copy,.3)),dim=t>pat?1-.45*P(t,pat,.25):1;
+ const row=(y,s,i)=>G(-0,y,pop(t,pat+.06+i*.08,.25),s);
+ return `<circle cx="120" cy="250" r="260" fill="#FFE7A6"/><circle cx="1010" cy="1690" r="330" fill="${C.sky}"/><g opacity="${dim}">`
+ +(q>0?v(330+400*q,-5+10*q):'')+v(330,-5)+X(530,520,130,54,t,copy+.26)+'</g>'
+ +G(250,1370,pop(t,pat-.05,.3),card(250,1370,300,430,C.ink,`<g fill="none" stroke="#fff" stroke-width="10" stroke-dasharray="22 16"><rect x="-108" y="-172" width="216" height="104" rx="16"/><rect x="-108" y="-46" width="216" height="104" rx="16"/><rect x="-108" y="80" width="216" height="92" rx="16"/></g>`+row(-120,`<circle cx="-60" cy="-120" r="24" fill="${C.pink}"/>`,0)+row(6,`<rect x="-82" y="-16" width="44" height="44" rx="8" fill="${C.sun}"/>`,1)+row(126,`<path d="M-60 100l26 46h-52Z" fill="${C.teal}"/>`,2)))
+ +draw('M436 1370H560',C.coral,28,out(P(t,pat+.26,.18)))+G(590,1370,pop(t,pat+.36,.2),`<path d="M552 1318L616 1370 552 1422Z" fill="${C.coral}" stroke="${C.coral}" stroke-width="14" stroke-linejoin="round"/>`)
+ +G(800,1370,pop(t,pat+.4,.32),card(800,1370,340,460,C.teal,`<rect x="-140" y="-200" width="280" height="250" rx="20" fill="${C.sun}"/>${head(0,-86,{mood:'big',tilt:osc(t,.9,4)})}<path d="M-80 50Q-78-6-20-8H20Q78-6 80 50Z" fill="${C.ink}"/><rect x="-130" y="84" width="260" height="28" rx="14" fill="#fff"/><rect x="-130" y="132" width="170" height="28" rx="14" fill="#A9E3DA"/>`,3))
+ +G(960,1166,pop(t,ok,.28),`<circle cx="960" cy="1166" r="74" fill="#2E9E5B"/>`+draw('M926 1168l24 26 46-52','#fff',20,P(t,ok+.1,.18)))}};
+let PLAN;const setPlan=p=>{PLAN=p};
+function renderAt(t){
+ const sc=PLAN.scenes,full=sc.find(x=>x.full&&t>=x.start&&t<x.end+.3);
+ let w=0;if(full)w=io(P(t,full.start,.3))*(1-io(P(t,full.end,.3)));   // the panel climbs over the face and back
+ panel.style.top=(1200*(1-w)-14*w)+'px';
+ let h='';
+ for(const [i,x] of sc.entries()){if(t<x.start)continue;
+  if(x.full){const o=P(t,x.start+.14,.16)*(1-P(t,x.end,.13));if(o>0)h+=`<svg style="position:absolute;top:0;left:0;opacity:${o}" viewBox="0 0 1080 1920" width="1080" height="1920">${A[x.art](t,x.start,x.marks)}</svg>`;continue}
+  const o=P(t,x.end,i+1<sc.length&&!sc[i+1].full?.16:.13);if(o>=1)continue;
+  const up=i?out(P(t,x.start,.28)):1;
+  h+=`<svg style="position:absolute;top:0;left:0;opacity:${1-o}" viewBox="0 0 1080 720" width="1080" height="720"><g transform="translate(0 ${(1-up)*620})">${A[x.art](t,x.start,x.marks)}</g></svg>`}
+ panel.innerHTML=h;
+ caps.innerHTML=PLAN.captions.map(c=>{if(t<c.start||t>=c.end+.1)return'';const key=c.kind!='line',s=back(P(t,c.start,.26))*(1-P(t,c.end,.1)),o=P(t,c.start,.08)*(1-P(t,c.end,.1));
+  const r=(key?-2:0)-10*(1-out(P(t,c.start,.3)))*(key?1:0),cls={key:'key',avoid:'key avoid',line:''}[c.kind];
+  return `<div class=c style="top:${c.y}px;opacity:${o};z-index:${key?2:1};transform:rotate(${r}deg) scale(${.55+.45*s})"><div class="n ${cls}">${c.text}</div></div>`}).join('')}
+</script>
