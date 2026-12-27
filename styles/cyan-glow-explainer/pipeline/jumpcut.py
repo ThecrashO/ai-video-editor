@@ -35,15 +35,21 @@ def find_keeps(cfg, fps):
         log = subprocess.run(["ffmpeg", "-hide_banner", "-i", src, "-af",
                               f"silencedetect=noise={c.get('silence_db', -35)}dB:d={c.get('min_silence', 0.2)}",
                               "-vn", "-f", "null", "-"], capture_output=True, text=True).stderr
-        starts = [float(x) for x in re.findall(r"silence_start: ([\d.]+)", log)]
+        starts = [float(x) for x in re.findall(r"silence_start: (-?[\d.]+)", log)]
         ends = [float(x) for x in re.findall(r"silence_end: ([\d.]+)", log)]
         pad = c.get("pad", 0.06)
+        if len(ends) < len(starts):  # some ffmpeg versions do not close a pause that runs to the end
+            ends.append(dur)
+        edge = 0.08                  # a pause this close to the start / end of the file touches it
         keeps, s = [], 0.0
         for a, b in zip(starts, ends):
-            if a + pad > s + 0.05:
+            if a > edge and a + pad > s + 0.05:  # nothing is spoken before an opening pause
                 keeps.append((s, a + pad))
             s = max(s, b - pad)
-        keeps.append((s, dur))
+        if not ends or ends[-1] < dur - edge:    # nothing is spoken after a closing pause
+            keeps.append((s, dur))
+        if not keeps:
+            raise SystemExit("No speech found: check the audio or raise cut.silence_db")
     keeps = [(round(a * fps) / fps, round(b * fps) / fps) for a, b in keeps if b - a > 1 / fps]
     with open(work(cfg, "keeps.json"), "w") as f:
         json.dump(keeps, f)

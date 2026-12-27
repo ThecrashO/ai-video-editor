@@ -26,5 +26,27 @@ with TemporaryDirectory() as tmp:
     assert "11.000s" in invoke(src,Path(tmp)/"full.mp4","--plan",plan,"--full")
     assert "audio=False" in invoke(mute,Path(tmp)/"silent.mp4","--plan",plan)
     invoke(src,dst,"--plan",plan,fail=True)
+    hdr, sdr = Path(tmp)/"hdr.mp4", Path(tmp)/"sdr.mp4"
+    sp.run(["ffmpeg","-v","error","-i",mute,"-t","6","-vf","format=yuv420p10le","-c:v","libx265","-x265-params",
+            "log-level=error:colorprim=bt2020:transfer=arib-std-b67:colormatrix=bt2020nc","-color_primaries","bt2020",
+            "-color_trc","arib-std-b67","-colorspace","bt2020nc",hdr],check=True)
+    plan.write_text('{"ranges":[[0,5]]}')
+    invoke(hdr,sdr,"--plan",plan)
+    tags = sp.check_output(["ffprobe","-v","error","-select_streams","v","-show_entries",
+                            "stream=pix_fmt,color_transfer,color_primaries","-of","json",sdr],text=True)
+    assert tags.count("bt709") == 2 and '"yuv420p"' in tags, tags
     plan.write_text('{"ranges":[[0,50]]}')
     invoke(src,Path(tmp)/"invalid.mp4","--plan",plan,fail=True)
+    # mid grey keeps its brightness on the way HLG -> SDR
+    grey = Path(tmp)/"grey.mp4"
+    sp.run(["ffmpeg","-v","error","-f","lavfi","-i","color=c=0x808080:s=320x180:r=25:d=2","-vf",
+            "format=yuv420p,setparams=range=tv:color_primaries=bt709:color_trc=bt709:colorspace=bt709,"
+            "zscale=t=linear:npl=203,format=gbrpf32le,"
+            "zscale=p=bt2020:t=arib-std-b67:m=bt2020nc:r=tv:npl=203,format=yuv420p10le","-c:v","libx265",
+            "-x265-params","log-level=error","-color_primaries","bt2020","-color_trc","arib-std-b67",
+            "-colorspace","bt2020nc",grey],check=True)
+    plan.write_text('{"ranges":[[0,2]]}')
+    invoke(grey,Path(tmp)/"grey-sdr.mp4","--plan",plan)
+    raw = sp.check_output(["ffmpeg","-v","error","-i",Path(tmp)/"grey-sdr.mp4","-frames:v","1","-f","rawvideo",
+                           "-pix_fmt","yuv420p","-"])
+    assert abs(raw[320*90+160]-126) <= 4, raw[320*90+160]

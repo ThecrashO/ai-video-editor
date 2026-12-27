@@ -28,15 +28,26 @@ def _norm(s):
     return re.sub(r"[^a-z0-9]", "", s.lower())
 
 
+def cache_key(cfg):
+    """Changes whenever the source video or the whisper settings change."""
+    src = os.path.abspath(resolve(cfg, cfg["video"]))
+    st = os.stat(src)
+    w = cfg.get("whisper", {})
+    return [src, st.st_size, st.st_mtime_ns, w.get("model", "large-v3"), w.get("language", "my"),
+            w.get("min_latin_words", 2)]
+
+
 def whisper_words(cfg):
-    """Word timestamps from faster-whisper, cached in work/words.json. [] if unavailable."""
+    """Word timestamps from faster-whisper, cached in work/words.json until the video or model changes. [] if unavailable."""
     w = cfg.get("whisper", {})
     if not w.get("enabled", True):
         return []
-    cache = work(cfg, "words.json")
+    cache, key = work(cfg, "words.json"), cache_key(cfg)
     if os.path.exists(cache):
         with open(cache, encoding="utf-8") as f:
-            return json.load(f)
+            old = json.load(f)
+        if isinstance(old, dict) and old.get("key") == key:
+            return old["words"]
     try:
         from faster_whisper import WhisperModel
     except ImportError:
@@ -52,7 +63,7 @@ def whisper_words(cfg):
         print("whisper could not read this clip: timing every word from the waveform")
         out = []
     with open(cache, "w", encoding="utf-8") as f:
-        json.dump(out, f, ensure_ascii=False)
+        json.dump({"key": key, "words": out}, f, ensure_ascii=False)
     return out
 
 

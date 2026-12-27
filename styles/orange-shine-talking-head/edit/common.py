@@ -2,6 +2,7 @@
 import json
 import os
 import re
+import subprocess
 
 FPS = 30
 W, H = 1080, 1920
@@ -27,6 +28,18 @@ def resolve(cfg, p):
 
 def work(cfg, name):
     return os.path.join(cfg["workdir"], name)
+
+
+def sdr_filter(path):
+    """ffmpeg filter that turns HDR video (HLG / PQ phone footage) into BT.709 SDR; "" for SDR sources."""
+    data = json.loads(subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
+                                      "stream=color_transfer", "-of", "json", path],
+                                     capture_output=True, text=True, check=True).stdout)
+    transfer = data["streams"][0].get("color_transfer")
+    if transfer not in ("arib-std-b67", "smpte2084"):
+        return ""
+    return (f"zscale=tin={transfer}:min=bt2020nc:pin=bt2020:t=linear:npl=203,format=gbrpf32le,zscale=p=bt709,"
+            "tonemap=mobius:param=0.6:desat=0,zscale=t=bt709:m=bt709:r=tv,format=yuv420p")
 
 
 def clamp(x, lo=0.0, hi=1.0):
