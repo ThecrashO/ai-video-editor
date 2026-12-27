@@ -1,0 +1,2 @@
+# planning, music and mixing
+numpy>=1.26

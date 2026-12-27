@@ -36,7 +36,7 @@ ChatGPT၊ Claude စတဲ့ app တွေမှာ သုံးနိုင�
 | “ဒီ version ကို Skill အဖြစ် သိမ်းပါ” | ပြန်သုံးလို့ရမယ့် ဆုံးဖြတ်နည်း၊ tool နဲ့ စစ်ဆေးနည်းတွေကို [skills](skills/README.md) ထဲ ထည့်ပါ။ |
 | “မကြိုက်ဘူး၊ ရပ်ပါ” | အတည်ပြုထားတဲ့ စုစည်းမှုထဲ မထည့်ပါနဲ့။ |
 
-[စမ်းသပ်မှု အတည်ပြုနည်း](prompts/review.md) · အတည်ပြုထားတဲ့ Style: [Gold Glow Talking Head v1](styles/gold-glow-talking-head.md)
+[စမ်းသပ်မှု အတည်ပြုနည်း](prompts/review.md) · အတည်ပြုထားတဲ့ Style: [Gold Glow Talking Head v1](styles/gold-glow-talking-head.md) · [Orange Shine Talking Head v1](styles/orange-shine-talking-head/SKILL.md)
 
 ## Editing လေ့လာရန်
 

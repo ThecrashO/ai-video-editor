@@ -1,0 +1,31 @@
+{
+  "video": "raw.mp4",
+  "output": "edited.mp4",
+  "workdir": "work",
+
+  "lines": [
+    "AI က အဖြေတစ်ခုကို [ယုံကြည်မှုအပြည့်နဲ့] ပြောနေတာနဲ့",
+    "အဲဒီအဖြေက မှန်တယ်လို့ ဆိုလို့ [!မရပါဘူး]",
+    "တစ်ခါတလေမှာ [မရှိတဲ့] အချက်အလက်တွေကိုတောင် ဖြေနိုင်တယ်",
+    "ဒါကြောင့် အချက်အလက်တွေ [ဘယ်ကရလဲ] ဆိုတာကို | တစ်ချက် [!စစ်ဆေးသင့်ပါတယ်]",
+    "ဒီအကောင့်လေးကို [!Follow] လုပ်ထားပါ"
+  ],
+
+  "align": {"method": "forced", "times_file": null, "line_spans": {}},
+
+  "captions": {"card_lead": 0.08, "min_card": 1.4, "min_keyword": 0.8},
+
+  "zoom": {"breathe": 0.06, "breathe_period": 12, "punch": 0.10, "ease_in": 0.8, "ease_out": 1.0, "lead": 0.25,
+           "hook": 0.22, "hook_time": 1.4, "anchor": [0.5, 0.25]},
+
+  "burns": [{"line": 3}],
+
+  "broll": [
+    {"scene": "ghost", "from": {"word": "မရှိတဲ့"}, "to": {"word": "အချက်အလက်တွေကိုတောင်"}},
+    {"scene": "magnifier", "label": "CHECK THE SOURCE", "from": {"line": 4}, "to": {"word": "ဆိုတာကို"}}
+  ],
+
+  "follow": {"click_at": {"word": "Follow"}, "hold": 1.5},
+
+  "music": {"file": null, "level_db": -17}
+}

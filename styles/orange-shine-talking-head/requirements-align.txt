@@ -1,0 +1,5 @@
+# Word Lock with align.method "forced". Python 3.10-3.12.
+torch==2.5.1
+torchaudio==2.5.1
+uroman
+numpy
