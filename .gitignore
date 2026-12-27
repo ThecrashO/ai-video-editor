@@ -1,0 +1,10 @@
+.env*
+*.mp4
+*.mov
+*.wav
+*.mxf
+*.edl
+*.srt
+!examples/demo.srt
+rough-cut.*
+.DS_Store
