@@ -1,0 +1,4 @@
+numpy>=1.26
+opencv-python-headless>=4.8
+sherpa-onnx>=1.12   # optional: local Burmese word timing (pipeline/words.py)
+soundfile>=0.12      # optional: used by pipeline/words.py
