@@ -1,8 +1,10 @@
 # Style · Gold Glow Talking Head · v1
 
-## Storyboard image first
+## Style selection → source review → storyboard approval → render
 
-Before rendering any preview, revision or final video, deliver a visual storyboard image to the user first. A text table or prompt alone does not count. Use numbered panels with output times, representative framing, action, light, caption position and transitions. For TEST-EDIT use four vertical frames at 0–2, 2–5, 5–8 and 8–10 seconds. Indicate SFX and BGM cues beside the image. Use private source stills when available and permitted, otherwise label illustrated concepts. If no image can be produced, stop and explain. Wait for review before rendering unless the user explicitly asks to proceed directly after seeing the board. Reuse a previously approved board only for the same unchanged sequence. Keep all client storyboards private.
+On a new video upload, first ask the user to choose an editing style and wait. Offer Gold Glow, Orange Shine, Cyan Glow, a test prompt such as Viral Reel, or a custom reference. A style or TEST-EDIT explicitly selected in the current brief counts as the choice. Never infer the choice from a previous project. Only after selection, watch the actual footage and check available audio. If the source cannot be inspected, explain the blocker instead of inventing shots.
+
+Show a numbered storyboard IMAGE based on this footage, with source moments, output times, framing, action, caption placement, transitions, SFX and BGM cues. Use private stills or faithful illustrations. For a 10-second test use 0–2, 2–5, 5–8 and 8–10 seconds. Ask whether to revise or approve this version, then stop. Text alone is insufficient. For revisions, keep unchanged panels, show the updated image as v2, v3, etc., and wait again. A style or source change invalidates approval. Render only after the user approves the latest image. Deliver the agreed MP4 with SFX and BGM. TEST-EDIT stays 10 seconds. Keep client media and boards private.
 
 **Approved** · ကင်မရာကိုကြည့်ပြီး ပြောနေတဲ့ ဒေါင်လိုက် video မှာ zoom ကို ညင်ညင်သာသာ ဝင်/ထွက်ပြီး ပြောနေတဲ့ စကားလုံးနဲ့ အချိန်ကိုက် ရွှေရောင် glow keyword တွေ ပေါ်လာတဲ့ ပုံစံပါ။
 

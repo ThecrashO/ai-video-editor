@@ -4,7 +4,9 @@
 
 ```text
 TEST-EDIT 07-product-commercial v1
-STORYBOARD IMAGE FIRST — Before rendering any preview, revision or final video, deliver a visual storyboard image to the user first. A text table or prompt alone does not count. Use numbered panels with output times, representative framing, action, light, caption position and transitions. For TEST-EDIT use four vertical frames at 0–2, 2–5, 5–8 and 8–10 seconds. Indicate SFX and BGM cues beside the image. Use private source stills when available and permitted, otherwise label illustrated concepts. If no image can be produced, stop and explain. Wait for review before rendering unless the user explicitly asks to proceed directly after seeing the board. Reuse a previously approved board only for the same unchanged sequence. Keep all client storyboards private.
+STYLE AND STORYBOARD — On a new video upload, first ask the user to choose an editing style and wait. Offer Gold Glow, Orange Shine, Cyan Glow, a test prompt such as Viral Reel, or a custom reference. A style or TEST-EDIT explicitly selected in the current brief counts as the choice. Never infer the choice from a previous project. Only after selection, watch the actual footage and check available audio. If the source cannot be inspected, explain the blocker instead of inventing shots.
+
+Show a numbered storyboard IMAGE based on this footage, with source moments, output times, framing, action, caption placement, transitions, SFX and BGM cues. Use private stills or faithful illustrations. For a 10-second test use 0–2, 2–5, 5–8 and 8–10 seconds. Ask whether to revise or approve this version, then stop. Text alone is insufficient. For revisions, keep unchanged panels, show the updated image as v2, v3, etc., and wait again. A style or source change invalidates approval. Render only after the user approves the latest image. Deliver the agreed MP4 with SFX and BGM. TEST-EDIT stays 10 seconds. Keep client media and boards private.
 
 ပေးထားတဲ့ video တစ်ဖိုင်ကို ကိုယ်တိုင်ကြည့်ပြီး အသံရှိရင် နားထောင်ပါ။ Product Commercial ပုံစံကို စမ်းကြည့်ဖို့ ၁၀ စက္ကန့် MP4 တစ်ဖိုင်ပဲ ထုတ်ပေးပါ။ SRT နဲ့ JSON ကို ကျွန်တော့်ဆီက မတောင်းပါနဲ့။ မူရင်းဖိုင် မပြောင်းပါနဲ့။
 
