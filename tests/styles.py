@@ -173,3 +173,39 @@ with tempfile.TemporaryDirectory() as tmp:
     assert abs(float(out)-2.4) < .02
 print('Marker Board Lesson checks passed')
 """, str(B)], check=True)
+
+# Chat Pop Story
+P = Path("styles/chat-pop-story").resolve()
+sp.run([sys.executable, "-c", """
+import json, sys, copy, tempfile, subprocess as sp
+from pathlib import Path
+root = Path(sys.argv[1]); sys.path.insert(0, str(root/'pipeline'))
+import cv2, numpy as np, compose, plan, sound
+with tempfile.TemporaryDirectory() as tmp:
+    raw = json.loads((root/'config.example.json').read_text(encoding='utf-8')); c = Path(tmp)/'c.json'
+    def build(**k):
+        c.write_text(json.dumps({**raw, **k})); cfg = plan.load(str(c)); return cfg, plan.build(cfg)
+    _, p = build()
+    assert p['chats'][1]['start'] == 4.26 and [m['at'] for m in p['chats'][1]['messages']] == [4.82, 6.08, 8.87] and not p['warnings'], p
+    def broken(f):
+        ch = copy.deepcopy(raw['chats']); f(ch); return ch
+    for f in (lambda h: h[0]['messages'][0].update({'from': 'you'}), lambda h: h[0]['messages'].extend(h[1]['messages'][:2]),
+              lambda h: h[1].update(at=247), lambda h: h[0]['messages'][0].update(typing=246), lambda h: h[1]['messages'].reverse(),
+              lambda h: h[0].update(avatar={'mood': 'angry'})):
+        try: build(chats=broken(f))
+        except SystemExit: pass
+        else: raise AssertionError('a broken chat was accepted')
+    sp.run(['ffmpeg','-v','error','-f','lavfi','-i','testsrc2=s=464x848:r=30:d=4','-f','lavfi','-i','sine=f=300:d=4',
+            '-c:v','libx264','-c:a','aac',f'{tmp}/v.mp4'], check=True)
+    chats = [{'at': .5, 'name': 'A', 'messages': [{'from': 'them', 'at': 1, 'text': 'hi'}]}, {'at': 2, 'name': 'B', 'messages': [{'from': 'me', 'at': 2.3, 'text': 'yo', 'heart': 2.4}]}]
+    cfg, p = build(video='v.mp4', segments=[[.5, 2.5]], duration=2.2, chats=chats)
+    im = list(compose.source(cfg, p)); assert len(im) == 66 and (im[60] != im[65]).any(), 'a short tail must keep playing'
+    clear = f'{tmp}/0.png'; cv2.imwrite(clear, np.zeros((1920, 1080, 4), np.uint8))
+    for t in (0, 4):   # the picture always reaches the solid part of the shade
+        o = compose.frame(im[0], t, cfg['face'], clear); assert (o[1560] != compose.NIGHT).any() and (o[1700:] == compose.NIGHT).all()
+    out = sp.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0', sound.mix(cfg, p)])
+    assert abs(float(out)-2.2) < .02
+    fx = np.abs(sound.effects(p, np.random.default_rng(1))); s = lambda a: fx[int(a*48000):int((a+.1)*48000)].max()
+    assert s(.5) > .2 and s(1.8) > .2 and s(1.1) < .02
+print('Chat Pop Story checks passed')
+""", str(P)], check=True)
