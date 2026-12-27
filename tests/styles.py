@@ -71,3 +71,36 @@ with TemporaryDirectory() as tmp:
     assert all(abs(float(x.strip(","))-3.6) < .05 for x in lengths.split()), lengths
     assert sound.mix({**cfg, "music": False, "sfx": False}, tl, cut) == cut
 print("Style checks passed")
+
+# Sticky Note Lesson, in its own process because it also has compose.py and sound.py
+N = Path("styles/sticky-note-lesson").resolve()
+sp.run([sys.executable, "-c", """
+import json, sys, tempfile, subprocess as sp
+from pathlib import Path
+root = Path(sys.argv[1]); sys.path.insert(0, str(root/'pipeline'))
+import numpy as np, compose, plan, sound
+with tempfile.TemporaryDirectory() as tmp:
+    raw = json.loads((root/'config.example.json').read_text(encoding='utf-8'))
+    c = Path(tmp)/'c.json'
+    c.write_text(json.dumps({**raw, 'duration': None})); p = plan.build(plan.load(str(c)))
+    assert p['scenes'][1]['start'] == 1.36 and p['captions'][-1]['start'] == 8.79 and not p['warnings'], p
+    assert [x['end'] for x in p['captions'] if x['text'].startswith('Trend')] == [1.36]
+    for bad in ({'segments': [[1, 2]]}, {'duration': 3}):
+        c.write_text(json.dumps({**raw, **bad}))
+        try: plan.build(plan.load(str(c)))
+        except SystemExit: pass
+        else: raise AssertionError(bad)
+    # a still picture must stay still: an odd crop height once made it drift
+    sp.run(['ffmpeg','-v','error','-f','lavfi','-i','testsrc2=s=464x848:r=30:d=0.04',
+            '-f','lavfi','-i','sine=f=300:d=3','-vf','loop=-1:1,trim=end=3,setpts=N/30/TB','-t','3','-c:v','libx264','-crf','1','-c:a','aac',f'{tmp}/v.mp4'], check=True)
+    c.write_text(json.dumps({**raw, 'video': 'v.mp4', 'segments': [[0.5, 2.5]], 'gap': 0, 'duration': 2.4,
+        'scenes': [{'art': 'trend', 'at': 0.5, 'marks': [1]}], 'captions': [], 'sfx': [{'at': 1, 'sound': 'pop'}]}))
+    for up in (385, 384):
+        cfg = plan.load(str(c)); cfg['face'] = {'shift_up': up}; p = plan.build(cfg)
+        f = [x.astype(int) for x in compose.face_frames(cfg, p)]
+        assert len(f) == 72 and abs(f[0]-f[50]).mean() < 2, abs(f[0]-f[50]).mean()
+    out = sp.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0', sound.mix(cfg, p)])
+    assert abs(float(out)-2.4) < .02
+    for make, _ in sound.FX.values(): assert np.abs(make()).max() > .1
+print('Sticky Note Lesson checks passed')
+""", str(N)], check=True)

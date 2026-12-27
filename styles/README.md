@@ -12,6 +12,7 @@
 | [Gold Glow Talking Head](gold-glow-talking-head.md) | v1 | ဒေါင်လိုက် talking-head shorts: smooth zoom၊ စကားနဲ့ကိုက်တဲ့ ရွှေရောင် glow keyword၊ fade b-roll၊ highlight card၊ corner logo |
 | [Orange Shine Talking Head](orange-shine-talking-head/SKILL.md) | v1 | ဒေါင်လိုက် talking-head shorts: စကားနဲ့ကိုက်ပြီး လင်းလာတဲ့ လိမ္မော်ရောင် keyword၊ ချောမွေ့တဲ့ zoom၊ 3D icon b-roll၊ orange burn၊ teal-orange grade၊ နောက်ခံတေးဂီတ၊ Follow ခလုတ်။ Render code ပါတယ် |
 | [Cyan Glow Explainer](cyan-glow-explainer/SKILL.md) | v1 | ဒေါင်လိုက် talking-head ရှင်းပြ/အရောင်း shorts: အသံတိတ်နေရာဖြတ်တဲ့ snap jump cut + 100/115% punch-in၊ စကားနဲ့ကွက်တိ cyan glow keyword + မြန်မာ pill၊ အပြာ/အဖြူ 3D motion b-roll၊ typewriter ending၊ corner logo။ Render code ပါတယ် |
+| [Sticky Note Lesson](sticky-note-lesson/SKILL.md) | v1 | ဒေါင်လိုက် သင်ခန်းစာ videos: အပေါ်မှာ ပြောသူ၊ အောက်မှာ စကားနဲ့ကိုက် လှုပ်ရှားတဲ့ flat ရုပ်ပုံများ၊ အဝါ (လုပ်ရန်) / ပန်းရောင် (ရှောင်ရန်) sticky note စာတန်း၊ မူရင်းတေးဂီတနဲ့ pop သံ။ Render code ပါတယ် |
 
 [၁၀ စက္ကန့် စမ်းထုတ်ရန်](../prompts/test-edit/README.md) · [အတည်ပြုပုံ](../prompts/review.md)
 
