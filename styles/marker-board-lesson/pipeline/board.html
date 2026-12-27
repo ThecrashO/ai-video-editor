@@ -1,0 +1,25 @@
+<!doctype html><meta charset=utf8><title>Marker Board Lesson overlay</title><style>
+@font-face{font-family:KL;src:url(../fonts/Kalam-Bold.ttf)}
+@font-face{font-family:PD;src:url(../fonts/Padauk-Bold.ttf)}
+*{margin:0}body{width:1080px;height:1920px;overflow:hidden;background:transparent}svg{position:absolute;inset:0}text{font-family:KL,PD}
+.bg{position:absolute;inset:0;background:radial-gradient(circle at 40% 25%,#fff,#F3F5F6 70%,#E9ECEE)}</style><div id=r></div><script src=marker.js></script><script>
+const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]);
+const pen=(x,y,c,s=1)=>`<g transform="translate(${x} ${y}) rotate(38) scale(${s})"><path d="M-9-4L0 22 9-4Z" transform="translate(0 -20)" fill="${c}"/><rect x="-17" y="-70" width="34" height="48" rx="6" fill="#d9dce3"/><rect x="-24" y="-300" width="48" height="236" rx="12" fill="#fff" stroke="#c9cdd6" stroke-width="3"/><rect x="-24" y="-190" width="48" height="60" fill="${c}"/><rect x="-24" y="-340" width="48" height="60" rx="12" fill="${c}"/></g>`;
+const probe=document.createElementNS('http://www.w3.org/2000/svg','path');
+function drawAll(items,t,off){let h='',tip=null;for(const i of items){const p=cl((t-i.at)/i.d);if(p<=0)continue;const e=ease(p);
+ if(i.path){if(i.fill)h+=`<path d="${i.path}Z" fill="${i.fill}" opacity="${cl((t-i.at-i.d*.7)/.2)}" transform="translate(7 5)"/>`;
+  h+=`<path d="${i.path}" pathLength="1" stroke-dasharray="1 1.1" stroke-dashoffset="${1-e}" fill="none" stroke="${i.c}" stroke-width="${i.w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  if(p<1){probe.setAttribute('d',i.path);const q=probe.getPointAtLength(probe.getTotalLength()*e);tip=[q.x,q.y,i.c]}}
+ else{const w=i.w??(i.w=meas(i)),x0=i.x-w/2-30,cw=(w+60)*e,id='c'+Math.round(i.at*1000)+off;
+  h+=`<g transform="rotate(${i.rot} ${i.x} ${i.y})"><clipPath id="${id}"><rect x="${x0}" y="${i.y-i.size*1.7}" width="${cw}" height="${i.size*2.9}"/></clipPath><text clip-path="url(#${id})" x="${i.x}" y="${i.y}" text-anchor="middle" font-size="${i.size}" fill="${i.c}" ${i.halo?'stroke="#fff" stroke-width="22" paint-order="stroke" stroke-linejoin="round"':''}>${esc(i.text)}</text></g>`;
+  if(p<1)tip=[x0+cw-20,i.y-i.size*.3+Math.sin(p*38)*i.size*.28,i.c]}}
+ return `<g filter="url(#ink)">${h}</g>`+(tip?pen(...tip):'')}
+function meas(i){const c=document.createElement('canvas').getContext('2d');c.font=`${i.size}px KL,PD`;return c.measureText(i.text).width}
+const defs='<defs><filter id="ink" filterUnits="userSpaceOnUse" x="0" y="0" width="1080" height="1920"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="7"/></filter></defs>';
+let PLAN,ON_VIDEO,ON_BOARD;
+function setPlan(p){PLAN=p;seed=1;const make=on=>p.marks.filter(m=>(m.on=='video')==on).flatMap(expand);
+ ON_VIDEO=make(true);const f=p.frame;
+ ON_BOARD=[L(p.board_at+.35,.4,[[f.x-2,f.y+2],[f.x+f.w,f.y-4],[f.x+f.w+4,f.y+f.h],[f.x-6,f.y+f.h+4]],K.ink,13,{closed:1,j:7}),...make(false)];
+ return[...ON_VIDEO,...ON_BOARD].map(i=>({at:i.at,d:i.d,text:!!i.text}))}   // the marker sound follows these
+function renderAt(t){r.innerHTML=t<0?'<div class=bg></div>':`<svg viewBox="0 0 1080 1920" width="1080" height="1920">${defs}${t<PLAN.board_at+.05?drawAll(ON_VIDEO,t,'a'):''}${drawAll(ON_BOARD,t,'b')}</svg>`}
+</script>

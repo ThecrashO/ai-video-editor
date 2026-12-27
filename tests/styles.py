@@ -139,3 +139,37 @@ with tempfile.TemporaryDirectory() as tmp:
     assert abs(float(out)-1.8) < .02
 print('Yellow Punch Reel checks passed')
 """, str(Y)], check=True)
+
+# Marker Board Lesson
+B = Path("styles/marker-board-lesson").resolve()
+sp.run([sys.executable, "-c", """
+import json, sys, tempfile, subprocess as sp
+from pathlib import Path
+root = Path(sys.argv[1]); sys.path.insert(0, str(root/'pipeline'))
+import cv2, numpy as np, compose, plan, sound
+js = (root/'pipeline/marker.js').read_text(encoding='utf-8')
+assert all(f' {i}:(at' in js for i in plan.ICONS), 'an icon in plan.py is not drawn in marker.js'
+with tempfile.TemporaryDirectory() as tmp:
+    raw = json.loads((root/'config.example.json').read_text(encoding='utf-8')); c = Path(tmp)/'c.json'
+    def build(**k):
+        c.write_text(json.dumps({**raw, **k})); cfg = plan.load(str(c)); return cfg, plan.build(cfg)
+    _, p = build()
+    t = {x.get('t', x['draw']): x['at'] for x in p['marks']}
+    assert p['board_at'] == 1.42 and t['Awareness'] == 4.16 and t['question'] == 8.32 and p['tap'] == 8.67 and not p['warnings'], p
+    one = {'at': 99.4, 'draw': 'tick', 'x': 1, 'y': 1}
+    for bad in ({**one, 'draw': 'cat'}, {**one, 'color': 'pink'}, {**one, 'at': 93}, {'at': 99.4, 'draw': 'text', 'x': 1, 'y': 1}, {**one, 'at': 120}):
+        try: build(marks=[bad])
+        except SystemExit: pass
+        else: raise AssertionError(bad)
+    sp.run(['ffmpeg','-v','error','-f','lavfi','-i','testsrc2=s=464x848:r=30:d=3','-f','lavfi','-i','sine=f=300:d=3',
+            '-c:v','libx264','-c:a','aac',f'{tmp}/v.mp4'], check=True)
+    cfg, p = build(video='v.mp4', segments=[[.2, 1], [1.5, 2.5]], board_at=1.5, duration=2.4, marks=[{**one, 'at': 2}], tap=None)
+    im = list(compose.source(cfg, p)); assert len(im) == 72 and (im[60] == im[71]).all()
+    ov = Path(cfg['workdir'])/'overlay'; ov.mkdir(); (ov/'strokes.json').write_text('[{"at": 1.3, "d": 0.3, "text": false}]')
+    clear = str(ov/'0.png'); cv2.imwrite(clear, np.zeros((1920, 1080, 4), np.uint8)); board = np.full((1920, 1080, 3), 250, np.uint8)
+    full = compose.frame(im[0], 0, p, [63, 155, 400], board, clear); small = compose.frame(im[60], 2, p, [63, 155, 400], board, clear)
+    assert (full[5, 5] != 250).any() and (small[:1180] == 250).all() and (small[1300:1700, 320:760] != 250).any()
+    out = sp.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0', sound.mix(cfg, p)])
+    assert abs(float(out)-2.4) < .02
+print('Marker Board Lesson checks passed')
+""", str(B)], check=True)

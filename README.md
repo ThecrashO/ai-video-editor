@@ -29,8 +29,9 @@
 3. Cyan Glow — အပြာနုရောင် စာတန်းနဲ့ မြန်တဲ့ Jump Cut
 4. Sticky Note Lesson — အပေါ်မှာ ကိုယ်ပြော၊ အောက်မှာ ရုပ်ပုံနဲ့ရှင်း၊ Sticky note စာတန်း
 5. Yellow Punch Reel — ရလဒ်အရင်ပြ၊ မြန်မြန်ဖြတ်၊ အဝါ keyword တစ်လုံးနဲ့ စာတန်းကြီး
-6. TEST-EDIT — Viral Reel စတဲ့ ပုံစံကို ၁၀ စက္ကန့် စမ်းရန်
-7. Custom — ကိုယ်ကြိုက်တဲ့ပုံစံ ပြောရန် သို့မဟုတ် Reference ပေးရန်
+6. Marker Board Lesson — ဘုတ်ဖြူပေါ်မှာ မင်တံနဲ့ ရေးပြဆွဲပြ၊ ကိုယ်က ပုံထဲမှာ ပါ
+7. TEST-EDIT — Viral Reel စတဲ့ ပုံစံကို ၁၀ စက္ကန့် စမ်းရန်
+8. Custom — ကိုယ်ကြိုက်တဲ့ပုံစံ ပြောရန် သို့မဟုတ် Reference ပေးရန်
 
 
 Video မထုတ်ခင် ရိုက်ကွက်နဲ့ အချိန်ပါတဲ့ storyboard ပုံကို ဦးစွာ ပြပါ။ စာရင်းဇယားတစ်ခုတည်းနဲ့ မလုံလောက်ပါ။ [Storyboard လမ်းညွှန်](prompts/storyboard.md)
@@ -75,7 +76,7 @@ ChatGPT၊ Claude စတဲ့ app တွေမှာ သုံးနိုင�
 | “ဒီ version ကို Skill အဖြစ် သိမ်းပါ” | ပြန်သုံးလို့ရမယ့် ဆုံးဖြတ်နည်း၊ tool နဲ့ စစ်ဆေးနည်းတွေကို [skills](skills/README.md) ထဲ ထည့်ပါ။ |
 | “မကြိုက်ဘူး၊ ရပ်ပါ” | အတည်ပြုထားတဲ့ စုစည်းမှုထဲ မထည့်ပါနဲ့။ |
 
-[စမ်းသပ်မှု အတည်ပြုနည်း](prompts/review.md) · အတည်ပြုထားတဲ့ Style: [Gold Glow Talking Head v1](styles/gold-glow-talking-head.md) · [Orange Shine Talking Head v1](styles/orange-shine-talking-head/SKILL.md) · [Cyan Glow Explainer v1](styles/cyan-glow-explainer/SKILL.md) · [Sticky Note Lesson v1](styles/sticky-note-lesson/SKILL.md) · [Yellow Punch Reel v1](styles/yellow-punch-reel/SKILL.md)
+[စမ်းသပ်မှု အတည်ပြုနည်း](prompts/review.md) · အတည်ပြုထားတဲ့ Style: [Gold Glow Talking Head v1](styles/gold-glow-talking-head.md) · [Orange Shine Talking Head v1](styles/orange-shine-talking-head/SKILL.md) · [Cyan Glow Explainer v1](styles/cyan-glow-explainer/SKILL.md) · [Sticky Note Lesson v1](styles/sticky-note-lesson/SKILL.md) · [Yellow Punch Reel v1](styles/yellow-punch-reel/SKILL.md) · [Marker Board Lesson v1](styles/marker-board-lesson/SKILL.md)
 
 ## Editing လေ့လာရန်
 
