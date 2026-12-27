@@ -4,6 +4,8 @@
 
 ```text
 TEST-EDIT 05-screen-tutorial v1
+STORYBOARD IMAGE FIRST — Before rendering any preview, revision or final video, deliver a visual storyboard image to the user first. A text table or prompt alone does not count. Use numbered panels with output times, representative framing, action, light, caption position and transitions. For TEST-EDIT use four vertical frames at 0–2, 2–5, 5–8 and 8–10 seconds. Indicate SFX and BGM cues beside the image. Use private source stills when available and permitted, otherwise label illustrated concepts. If no image can be produced, stop and explain. Wait for review before rendering unless the user explicitly asks to proceed directly after seeing the board. Reuse a previously approved board only for the same unchanged sequence. Keep all client storyboards private.
+
 ပေးထားတဲ့ video တစ်ဖိုင်ကို ကိုယ်တိုင်ကြည့်ပြီး အသံရှိရင် နားထောင်ပါ။ Tutorial / Screen Demo ပုံစံကို စမ်းကြည့်ဖို့ ၁၀ စက္ကန့် MP4 တစ်ဖိုင်ပဲ ထုတ်ပေးပါ။ SRT နဲ့ JSON ကို ကျွန်တော့်ဆီက မတောင်းပါနဲ့။ မူရင်းဖိုင် မပြောင်းပါနဲ့။
 
 အောက်ကအချိန်တွေက output timeline အတွက်ပါ။ မူရင်းထဲက အကောင်းဆုံးအပိုင်းတွေကို လိုက်ရွေးပါ။

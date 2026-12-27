@@ -1,5 +1,9 @@
 # Style · Gold Glow Talking Head · v1
 
+## Storyboard image first
+
+Before rendering any preview, revision or final video, deliver a visual storyboard image to the user first. A text table or prompt alone does not count. Use numbered panels with output times, representative framing, action, light, caption position and transitions. For TEST-EDIT use four vertical frames at 0–2, 2–5, 5–8 and 8–10 seconds. Indicate SFX and BGM cues beside the image. Use private source stills when available and permitted, otherwise label illustrated concepts. If no image can be produced, stop and explain. Wait for review before rendering unless the user explicitly asks to proceed directly after seeing the board. Reuse a previously approved board only for the same unchanged sequence. Keep all client storyboards private.
+
 **Approved** · ကင်မရာကိုကြည့်ပြီး ပြောနေတဲ့ ဒေါင်လိုက် video မှာ zoom ကို ညင်ညင်သာသာ ဝင်/ထွက်ပြီး ပြောနေတဲ့ စကားလုံးနဲ့ အချိန်ကိုက် ရွှေရောင် glow keyword တွေ ပေါ်လာတဲ့ ပုံစံပါ။
 
 Origin: [TEST-EDIT 04-gold-glow v1](../prompts/test-edit/04-gold-glow.md) direction, refined through three reviewed full-length renders (v1 → v3). The user approved v3 and chose to save it as a Style. Reference implementation: [Crash Edit Collection](https://github.com/ThecrashO/Crash-Edit-Collection-powered-by-AI) (`python -m edit config.json`).

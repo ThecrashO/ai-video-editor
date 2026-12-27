@@ -1,6 +1,8 @@
 # AI Video Editor
 
-**Video တစ်ဖိုင်ပေးပါ။ Prompt တစ်ခုရွေးပါ။ ၁၀ စက္ကန့် စမ်းထုတ်ပြီး ကြိုက်မှ Style ဒါမှမဟုတ် Skill အဖြစ် သိမ်းပါ။**
+**Video → Storyboard ပုံ → အတည်ပြုချက် → ၁၀ စက္ကန့် Preview → Review → Style / Skill**
+
+Video မထုတ်ခင် ရိုက်ကွက်နဲ့ အချိန်ပါတဲ့ storyboard ပုံကို ဦးစွာ ပြပါ။ စာရင်းဇယားတစ်ခုတည်းနဲ့ မလုံလောက်ပါ။ [Storyboard လမ်းညွှန်](prompts/storyboard.md)
 
 [စမ်းသုံးရန် Prompt ၈ ခု](prompts/test-edit/README.md) · [AI အတွက် လမ်းညွှန်](skills/ai-video-editor/SKILL.md) · [Download ZIP](https://github.com/ThecrashO/ai-video-editor/archive/refs/heads/main.zip)
 

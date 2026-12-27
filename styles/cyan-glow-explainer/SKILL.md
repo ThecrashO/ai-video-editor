@@ -5,6 +5,10 @@ description: Edit vertical talking-head explainer shorts in the Cyan Glow Explai
 
 # Cyan Glow Explainer
 
+## Storyboard image first
+
+Before rendering any preview, revision or final video, deliver a visual storyboard image to the user first. A text table or prompt alone does not count. Use numbered panels with output times, representative framing, action, light, caption position and transitions. For TEST-EDIT use four vertical frames at 0–2, 2–5, 5–8 and 8–10 seconds. Indicate SFX and BGM cues beside the image. Use private source stills when available and permitted, otherwise label illustrated concepts. If no image can be produced, stop and explain. Wait for review before rendering unless the user explicitly asks to proceed directly after seeing the board. Reuse a previously approved board only for the same unchanged sequence. Keep all client storyboards private.
+
 **In one line:** a fast talking head with no pauses that snaps between wide and close. One cyan glowing keyword at a time and blue-and-white 3D graphics appear exactly on the word being said.
 
 Use for talking-head explainers and sales shorts (Reels / TikTok / Shorts), 30-55 s. Typical speech is Burmese with English product or app terms, explaining how something works or what to check before buying.
