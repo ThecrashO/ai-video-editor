@@ -104,3 +104,38 @@ with tempfile.TemporaryDirectory() as tmp:
     for make, _ in sound.FX.values(): assert np.abs(make()).max() > .1
 print('Sticky Note Lesson checks passed')
 """, str(N)], check=True)
+
+# Yellow Punch Reel
+Y = Path("styles/yellow-punch-reel").resolve()
+assert (Y/"pipeline/render.cjs").read_bytes() == (N/"pipeline/render.cjs").read_bytes(), "render.cjs differs between styles"
+sp.run([sys.executable, "-c", """
+import json, sys, tempfile, subprocess as sp
+from pathlib import Path
+root = Path(sys.argv[1]); sys.path.insert(0, str(root/'pipeline'))
+import numpy as np, compose, plan, sound
+with tempfile.TemporaryDirectory() as tmp:
+    raw = json.loads((root/'config.example.json').read_text(encoding='utf-8')); c = Path(tmp)/'c.json'
+    def build(**k):
+        c.write_text(json.dumps({**raw, **k})); cfg = plan.load(str(c)); return cfg, plan.build(cfg)
+    _, p = build()
+    assert [s['start'] for s in p['shots']] == [0, .7, 1.4, 2.06, 3.65, 6.43, 7.5, 8.5] and not p['warnings'], p
+    assert p['captions'][0]['start'] == 0 and p['captions'][4]['end'] == 6.43
+    moving = [{**raw['shots'][2], 'at': 13.05, 'still': False}]
+    for bad in ({'shots': moving}, {'segments': [[1, 2]]}, {'duration': 3}):
+        try: build(**bad)
+        except SystemExit: pass
+        else: raise AssertionError(bad)
+    # hidden text must be unrecoverable: two different texts end up almost the same
+    a, b = np.zeros((40, 80, 3), np.uint8), np.zeros((40, 80, 3), np.uint8); a[10:30:2, 10:70] = 255; b[11:31:2, 10:70] = 255
+    ha, hb = (compose.hide(x.copy(), [(0, 0, 80, 40)]).astype(int) for x in (a, b))
+    assert abs(a.astype(int)-b).max() == 255 and abs(ha-hb).max() < 40 and np.ptp(ha[:, 40]) < 100, abs(ha-hb).max()
+    sp.run(['ffmpeg','-v','error','-f','lavfi','-i','testsrc2=s=464x848:r=30:d=3','-f','lavfi','-i','sine=f=300:d=3',
+            '-c:v','libx264','-c:a','aac',f'{tmp}/v.mp4'], check=True)
+    cfg, p = build(video='v.mp4', segments=[[.5, 1.5], [2, 2.8]], duration=1.8, captions=[],
+                   shots=[{'at': .5, 'src': 2, 'crop': [100, 50, 300]}, {'at': 2, 'crop': [0, 0, 464], 'still': True, 'hide': [[0, 0, 50, 50]]}])
+    f = [n for n, o in compose.frames(cfg, p) if o.shape == (1920, 1080, 3)]
+    assert f == list(range(54)), f
+    out = sp.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0', sound.mix(cfg, p)])
+    assert abs(float(out)-1.8) < .02
+print('Yellow Punch Reel checks passed')
+""", str(Y)], check=True)

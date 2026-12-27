@@ -1,0 +1,17 @@
+<!doctype html><meta charset=utf8><title>Yellow Punch Reel captions</title><style>
+@font-face{font-family:MM;src:url(../fonts/NotoSansMyanmar-Bold.ttf)}
+@font-face{font-family:PX;src:url(../fonts/Poppins-Black.ttf)}
+*{margin:0}body{width:1080px;height:1920px;overflow:hidden;background:transparent}
+.b{position:absolute;left:0;width:1080px;top:1265px;text-align:center;font:96px/1.5 PX,MM;color:#fff;white-space:nowrap}
+.b span{display:inline-block;-webkit-text-stroke:20px #000;paint-order:stroke fill;stroke-linejoin:round;padding:0 12px}
+.b .y{color:#FFE11A;font-size:128px;line-height:1.35}</style><div id=r></div><script>
+let PLAN;const setPlan=p=>{PLAN=p};
+const back=x=>{x=Math.min(1,x)-1;return 1+2.9*x**3+1.9*x*x};   // each word pops in with a small overshoot
+function renderAt(t){
+ r.innerHTML='';const b=PLAN.captions.find(b=>t>=b.start-1e-6&&t<b.end-1e-6);if(!b)return;
+ const box=r.appendChild(document.createElement('div'));box.className='b';
+ for(const line of b.lines){const d=box.appendChild(document.createElement('div'));
+  for(const w of line){const s=d.appendChild(document.createElement('span')),p=(t-w.at)/.17;
+   s.textContent=w.t;if(w.key)s.className='y';
+   s.style.opacity=p<0?0:Math.min(1,.4+p*2);s.style.transform=`scale(${p<0?.6:.6+.4*back(p)})`}}}
+</script>
