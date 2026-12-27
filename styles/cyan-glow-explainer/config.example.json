@@ -1,0 +1,65 @@
+{
+  "video": "raw.mp4",
+  "workdir": "work",
+  "logo": "logo.png",
+  "output": {"file": "edited.mp4", "fps": 60, "preset": "medium"},
+
+  "lines": [
+    "Gift Card ဝယ်တဲ့အခါ Region စစ်ပေးပါလို့ ပြောလိုက်ရင်",
+    "ဖုန်းရဲ့ Region ကို ပြောတာလားတဲ့။ မဟုတ်ပါဘူးနော်။",
+    "ဖုန်းရဲ့ Region နဲ့ Account ရဲ့ Region ဆိုတာ မတူပါဘူး။",
+    "Account ရဲ့ Region ကတော့ App တွေ ဝယ်တာ၊ Subscription တွေ သွင်းတာ၊ Gift Card ဖြည့်တာတွေနဲ့ပဲ ဆိုင်ပါတယ်။",
+    "ကိုယ့်ရဲ့ Account Region ကို ဘယ်လို စစ်မလဲဆိုရင် Settings ထဲကို ဝင်ပါ။",
+    "ကိုယ့်နာမည်ကို နှိပ်ပြီး Media & Purchases ကနေ View Account ကို ဝင်ပါ။",
+    "ဒါကြောင့် Gift Card မဝယ်ခင် Account Region ကို သေချာစစ်ပြီးမှ ဝယ်ကြပါနော်။"
+  ],
+
+  "captions": [
+    {"at": {"line": 1}, "main": "Gift Card", "pill": "ဝယ်တဲ့အခါ", "pill_at": {"word": "ဝယ်တဲ့"}},
+    {"at": {"word": "Region"}, "main": "Region", "pill": "စစ်ပေးပါလို့"},
+    {"at": {"line": 2}, "lead": "ဖုန်းရဲ့", "main": "Region", "pill": "ကို ပြောတာလား?"},
+    {"at": {"word": "မဟုတ်ပါဘူး"}, "pill": "မဟုတ်ပါဘူးနော်"},
+    {"at": {"line": 5}, "lead": "ကိုယ့်ရဲ့", "main": "Account", "pill": "Region ကို"},
+    {"at": {"word": "Settings"}, "main": "Settings", "pill": "ထဲကို ဝင်ပါ"},
+    {"at": {"line": 7}, "lead": "ဒါကြောင့်", "main": "Gift Card", "pill": "မဝယ်ခင်မှာ", "pill_at": {"word": "မဝယ်ခင်"}}
+  ],
+
+  "broll": [
+    {"scene": "compare", "at": {"line": 3}, "until": {"line": 4},
+     "marks": [{"word": "Account", "after_line": 3}, {"word": "မတူပါဘူး"}],
+     "data": {"title": "Region",
+              "a": {"icon": "phone", "name": "Phone", "sub": "Region", "detail": "ရက်စွဲ · အချိန်"},
+              "b": {"icon": "user", "name": "Account", "sub": "Region", "detail": "App · Gift Card"},
+              "sign": "≠", "verdict": "မတူပါဘူး"}},
+    {"scene": "tiles", "at": {"line": 4}, "until": {"line": 5},
+     "marks": [{"word": "App", "after_line": 4}, {"word": "Subscription"}, {"word": "Gift Card", "after_line": 4}],
+     "data": {"kicker": "Account", "title": "Region",
+              "items": [{"icon": "apps", "name": "App Store"}, {"icon": "sub", "name": "Subscription"}, {"icon": "gift", "name": "Gift Card"}]}},
+    {"scene": "phone_steps", "at": {"word": "Settings"}, "until": {"line": 7},
+     "marks": [{"line": 6}, {"word": "Media"}, {"word": "View"}],
+     "data": {"screens": [
+       {"title": "Settings", "tap": 0, "pill": "ကိုယ့်နာမည်ကို နှိပ်ပါ",
+        "rows": [{"label": "Your Name", "icon": "user", "sub": "Account & more"}, {"label": "General", "icon": "gear"}, {"label": "Display", "icon": "gear"}]},
+       {"title": "Your Name", "label": "Media & Purchases", "tap": 1,
+        "rows": [{"label": "Payment", "icon": "card"}, {"label": "Media & Purchases", "icon": "apps"}, {"label": "Cloud", "icon": "cloud"}]},
+       {"title": "Media & Purchases", "label": "View Account", "tap": 0,
+        "rows": [{"label": "View Account", "icon": "user"}, {"label": "Password Settings", "icon": "lock"}]},
+       {"title": "Account Settings", "label": "Country/Region", "tap": 1,
+        "rows": [{"label": "Payment Method", "icon": "card"}, {"label": "Country/Region", "icon": "globe", "value": "United States"}]}
+     ]}}
+  ],
+
+  "transition": {"at": {"word": "ဘယ်လို"}, "length": 0.25},
+
+  "cta": {"at": {"word": "သေချာစစ်ပြီးမှ"}, "text": "Your Store Name", "pill": "သေချာစစ်ပြီးမှ ဝယ်ကြပါနော်"},
+
+  "zoom": {"pattern": [1.0, 1.15], "min_gap": 0.9, "anchor": [0.5, 0.4]},
+  "cut": {"silence_db": -35, "min_silence": 0.2, "pad": 0.06},
+  "caption_hold": 2.5,
+  "broll_fade": 0.15,
+  "style": {"caption_y": 2700, "fill_top": "#8FEAFF", "fill_bottom": "#22D3FF", "glow": "#00C8FF",
+            "glow2": "#00B4FF", "pill": "#1EC8E8", "logo_width": 0.25, "logo_margin": 0.03},
+  "audio": {"lufs": -16},
+  "align": {"silence_db": -36, "peak_floor_db": -32},
+  "whisper": {"enabled": true, "model": "large-v3", "language": "my"}
+}
