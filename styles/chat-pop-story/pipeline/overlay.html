@@ -1,0 +1,42 @@
+<!doctype html><meta charset=utf8><title>Chat Pop Story overlay</title><style>
+@font-face{font-family:MM;src:url(../fonts/NotoSansMyanmar-Bold.ttf)}
+@font-face{font-family:PX;src:url(../fonts/Poppins-ExtraBold.ttf)}
+*{margin:0;box-sizing:border-box}body{width:1080px;height:1920px;overflow:hidden;background:transparent;font-family:PX,MM}
+.sh{position:absolute;inset:1000px 0 0 0;background:linear-gradient(transparent,rgba(28,18,66,.74) 20%,rgba(24,15,58,.95) 48%,#160E38 59%)}
+.chat{position:absolute;left:0;top:1105px;width:1080px;height:800px}
+.hd{position:absolute;left:56px;top:0;display:flex;align-items:center;gap:20px;color:#fff;font-size:44px}.hd small{display:block;font-size:26px;color:#8FF0C0;line-height:1.3}
+.av{width:104px;height:104px;border-radius:50%;overflow:hidden;border:5px solid #fff;flex:none}
+.row{position:absolute;left:56px;right:56px;display:flex}.row.me{justify-content:flex-end}
+.bb{position:relative;font-size:72px;line-height:1.6;padding:16px 42px 20px;border-radius:52px;background:#fff;color:#1D1838;white-space:nowrap;box-shadow:0 14px 34px rgba(0,0,0,.28)}
+.row.cl .bb{border-bottom-left-radius:12px;transform-origin:0 100%}.row.me .bb{background:#6A4DFF;color:#fff;border-bottom-right-radius:12px;transform-origin:100% 100%}
+.cl b{color:#6A4DFF}.me b{color:#FFE066}b{font-weight:inherit}
+.dots{display:flex;gap:16px;padding:42px 46px}.dots i{width:22px;height:22px;border-radius:50%;background:#A9A3C9}.me .dots i{background:#CFC5FF}
+.re{position:absolute;right:-18px;bottom:-26px;width:78px;height:78px;border-radius:50%;background:#fff;box-shadow:0 6px 16px rgba(0,0,0,.3);display:grid;place-items:center}
+.seen{position:absolute;right:64px;font-size:38px;color:#CFC8F2}</style><div id=r></div><script>
+const C={ink:'#22304F',cream:'#FFF4DC',sun:'#FFD23F',pink:'#FF6FA3',teal:'#2BB3A3',sky:'#BFE6E8',coral:'#FF5A4E',skin:'#E9B18A',skin2:'#D99A72',white:'#fff',wood:'#D98E4F'};
+function head(x,y,{hair='short',look=0,mood='smile',tilt=0}={}){const e=look*7;
+ const h=hair=='long'?`<path d="M-68 80C-84-10-74-86 0-88S84-10 68 80C50 92 40 60 44 6H-44C-40 60-50 92-68 80Z" fill="#3B2438"/>`:'';
+ const f=hair=='long'?`<path d="M-54 2C-52-50-20-70 6-68S54-40 54 2C36-6 14-24 4-40-10-16-34-4-54 2Z" fill="#3B2438"/>`:`<path d="M-58 6C-70-54-40-88 6-86 52-88 70-48 58 6 52-10 48-22 40-30 14-22-20-24-36-36-46-24-54-12-58 6Z" fill="#1D2233"/>`;
+ const m={smile:'M-15 32Q0 47 15 32',big:'M-18 28Q0 58 18 28Z',flat:'M-12 36H12'}[mood];
+ return `<g transform="translate(${x} ${y}) rotate(${tilt})">${h}<rect x="-15" y="38" width="30" height="42" rx="12" fill="${C.skin2}"/><ellipse rx="52" ry="58" fill="${C.skin}"/>${f}
+ <g transform="translate(${e} ${mood=='flat'?6:0})">${mood=='flat'?`<path d="M-27 6h16M11 6h16" stroke="${C.ink}" stroke-width="6" stroke-linecap="round"/>`:`<circle cx="-19" cy="4" r="6.5" fill="${C.ink}"/><circle cx="19" cy="4" r="6.5" fill="${C.ink}"/>`}
+ <path d="${m}" fill="${mood=='big'?'#fff':'none'}" stroke="${C.ink}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g></g>`}
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+const cl1=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),back=x=>{x=cl1(x)-1;return 1+2.4*x**3+1.4*x*x},ease=x=>1-(1-cl1(x))**3;
+const avatar=o=>`<div class=av style="background:${o.bg}"><svg viewBox="-90 -100 180 180" width="94" height="94"><path d="M-80 90Q-78 40-20 38H20Q78 40 80 90Z" fill="${o.top}"/>${head(0,-10,o)}</svg></div>`;
+const like='<svg viewBox="-24 -24 48 48" width="50"><path d="M0 18C-34-6-20-32 0-14 20-32 34-6 0 18Z" fill="#FF4D77"/></svg>';
+function chat(c,t,dx){let h=`<div class=chat style="transform:translateX(${dx}px)"><div class=hd style="opacity:${ease((t-c.start)/.25)}">${avatar(c.avatar)}<div>${esc(c.name)}<small>● Online</small></div></div>`;
+ for(const m of c.messages){if(t<m.typing)continue;const dot=t<m.at,p=(t-(dot?m.typing:m.at))/.24,s=.5+.5*back(p);
+  h+=`<div class="row ${m.from=='me'?'me':'cl'}" style="top:${m.y}px"><div class=bb style="transform:scale(${s});opacity:${cl1(p*3)};font-size:${m.size}px${dot?';padding:0':''}">${dot?`<div class=dots>${[0,1,2].map(i=>`<i style="transform:translateY(${-10*Math.max(0,Math.sin(t*9-i*.9))}px)"></i>`).join('')}</div>`:m.html}${m.heart!=null&&t>m.heart?`<div class=re style="transform:scale(${back((t-m.heart)/.24)})">${like}</div>`:''}</div></div>`;
+  if(m.seen!=null&&t>m.seen)h+=`<div class=seen style="top:${m.y+165}px;opacity:${cl1((t-m.seen)/.2)}">Seen ✓✓</div>`}
+ return h+'</div>'}
+let PLAN;
+// 72 px text, made smaller when a message is too long for one line. Returns the messages that would be unreadable.
+function setPlan(p){PLAN=p;const g=document.createElement('canvas').getContext('2d'),bad=[];g.font='72px PX,MM';
+ for(const c of p.chats)for(const m of c.messages){m.html=esc(m.text).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+  m.size=Math.min(72,Math.floor(72*880/g.measureText(m.text.replace(/\*\*/g,'')).width));if(m.size<54)bad.push(m.text)}
+ return bad}
+function renderAt(t){let h='<div class=sh></div>';
+ PLAN.chats.forEach((c,i)=>{const next=PLAN.chats[i+1],a=i?ease((t-c.start)/.34):1,z=next?ease((t-next.start)/.34):0;
+  if((i&&t<c.start)||z>=1)return;h+=chat(c,t,i&&a<1?1080*(1-a):-1080*z)});r.innerHTML=h}
+</script>

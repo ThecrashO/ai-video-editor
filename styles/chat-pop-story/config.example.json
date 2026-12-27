@@ -1,0 +1,26 @@
+{
+  "video": "raw.mp4",
+  "output": "edited.mp4",
+  "workdir": "work",
+  "fps": 30,
+  "duration": 10,
+
+  "segments": [[244.53, 254.40]],
+  "face": {"shift_up": 400, "zoom": 0.04},
+
+  "chats": [
+    {"at": 244.65, "name": "Client ၁", "avatar": {"hair": "long", "mood": "smile", "top": "#2BB3A3", "bg": "#BFE6E8"},
+     "messages": [
+       {"from": "them", "typing": 244.88, "at": 245.49, "text": "**Awareness** လိုချင်ပါတယ်"},
+       {"from": "me", "typing": 247.37, "at": 247.79, "text": "**ဖန်တီးပေး**တာပေါ့", "heart": 248.45}
+     ]},
+    {"at": 248.79, "name": "Client ၂", "avatar": {"hair": "short", "mood": "flat", "top": "#FF8A3D", "bg": "#FFE3C2"},
+     "messages": [
+       {"from": "them", "typing": 248.95, "at": 249.35, "text": "Brand ကို **မထိချင်ဘူး**"},
+       {"from": "them", "typing": 250.25, "at": 250.61, "text": "**Brand** လိုချင်ပါတယ်"},
+       {"from": "me", "typing": 252.99, "at": 253.40, "text": "ဒါကို **မဖန်တီးပေးဘူး**", "seen": 253.95}
+     ]}
+  ],
+
+  "audio": {"voice_lufs": -17.2, "music_db": -15, "message_db": -10, "music_file": null}
+}
