@@ -60,6 +60,8 @@
   "style": {"caption_y": 2700, "fill_top": "#8FEAFF", "fill_bottom": "#22D3FF", "glow": "#00C8FF",
             "glow2": "#00B4FF", "pill": "#1EC8E8", "logo_width": 0.25, "logo_margin": 0.03},
   "audio": {"lufs": -16},
+  "music": {"file": null, "level_db": -19},
+  "sfx": {"file": null, "level_db": -14},
   "align": {"silence_db": -36, "peak_floor_db": -32},
   "whisper": {"enabled": true, "model": "large-v3", "language": "my"}
 }

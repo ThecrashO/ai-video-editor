@@ -5,7 +5,7 @@ import shutil
 import subprocess
 
 from . import STYLE_DIR
-from edit.common import resolve, work
+from edit.common import resolve, sdr_filter, work
 
 FONTS = {"burmese.woff2": "@fontsource/noto-sans-myanmar/files/noto-sans-myanmar-myanmar-900-normal.woff2",
          "latin.woff2": "@fontsource/montserrat/files/montserrat-latin-900-normal.woff2"}
@@ -21,7 +21,13 @@ def prepare(cfg):
     for name, pkg in FONTS.items():
         own = custom.get(name.split(".")[0])
         shutil.copy(resolve(cfg, own) if own else os.path.join(STYLE_DIR, "node_modules", pkg), os.path.join(pub, name))
-    shutil.copy(resolve(cfg, cfg["video"]), os.path.join(pub, "source.mp4"))
+    src, dst = resolve(cfg, cfg["video"]), os.path.join(pub, "source.mp4")
+    sdr = sdr_filter(src)
+    if sdr:  # HDR phone footage: the browser renderer needs SDR
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", src, "-map", "0:v:0", "-map", "0:a:0?", "-vf", sdr,
+                        "-c:v", "libx264", "-preset", "veryfast", "-crf", "12", "-c:a", "copy", dst], check=True)
+    else:
+        shutil.copy(src, dst)
     return pub
 
 

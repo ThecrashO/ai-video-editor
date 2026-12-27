@@ -29,6 +29,17 @@ def probe(path):
     return duration, video["index"], audio is not None
 
 
+def sdr_filter(path):
+    """ffmpeg filter that turns HDR video (HLG / PQ phone footage) into BT.709 SDR; "" for SDR sources."""
+    data = json.loads(run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
+                           "stream=color_transfer", "-of", "json", str(path)]).stdout)
+    transfer = data["streams"][0].get("color_transfer")
+    if transfer not in ("arib-std-b67", "smpte2084"):
+        return ""
+    return (f"zscale=tin={transfer}:min=bt2020nc:pin=bt2020:t=linear:npl=203,format=gbrpf32le,zscale=p=bt709,"
+            "tonemap=mobius:param=0.6:desat=0,zscale=t=bt709:m=bt709:r=tv,format=yuv420p")
+
+
 def validate(ranges, duration):
     if not isinstance(ranges, list) or not 1 <= len(ranges) <= 100:
         raise ValueError("Provide 1 to 100 source ranges.")
@@ -88,7 +99,8 @@ def render(source, dest, ranges, video, audio, preview):
         pairs.append(pair)
         total += b-a
     filters.append("".join(pairs)+f"concat=n={len(pairs)}:v=1:a={int(audio)}[cut]"+("[audio]" if audio else ""))
-    filters.append("[cut]pad=ceil(iw/2)*2:ceil(ih/2)*2[video]")
+    sdr = sdr_filter(source)
+    filters.append("[cut]" + (sdr + "," if sdr else "") + "pad=ceil(iw/2)*2:ceil(ih/2)*2[video]")
     args = ["ffmpeg", "-nostdin", "-v", "error", "-n", "-i", str(source),
             "-filter_complex", ";".join(filters), "-map", "[video]"]
     if audio:

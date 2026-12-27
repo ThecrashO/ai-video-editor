@@ -26,7 +26,7 @@ This style is the fast one:
 - every pause is cut, and the framing switches hard between 100% and 115%;
 - one cyan keyword at a time;
 - blue and white 3D graphics;
-- original v1 was voice only. For new edits, place one soft digital tick on the first cyan keyword and duck a sparse original instrumental under the voice. Treat voice-only pipeline output as an intermediate.
+- original v1 was voice only. For new edits, place one soft digital tick on the first cyan keyword and duck a sparse original instrumental under the voice. `pipeline/sound.py` synthesises and mixes both. A render with `music` or `sfx` switched off is an intermediate.
 - a typewriter ending and a corner logo.
 
 ## The 7 parts
@@ -65,7 +65,8 @@ Not tested on horizontal video, long lessons or other languages.
 
 ## Output spec
 - 9:16, 2160x3840, 60 fps, H.264 + AAC 48 kHz 320 kbps. A 30 fps source is fine: graphics move at 60 fps, the person stays at 30.
-- Voice only, high-pass 80 Hz, about -16 LUFS, peaks under -1.5 dBTP.
+- Voice high-pass 80 Hz, about -16 LUFS, peaks under -1.5 dBTP, with the ducked instrumental and the tick underneath.
+- HDR phone footage (HLG / PQ) is converted to SDR.
 - Keep the whole script; only pauses are cut.
 - Keep the source's warm grade and natural skin. Do not regrade.
 
@@ -168,7 +169,7 @@ Pipeline:
 | 2 | `pipeline/jumpcut.py` | Snap Jump Cut: pauses found and cut, source-to-output time map |
 | 3 | `pipeline/timeline.py` | Frame-accurate plan: captions, scenes and marks, framing, zoom blur, ending |
 | 4 | `pipeline/overlay.html` + `render.js` | Headless Chrome draws keywords and ending (PNG) and b-roll (JPG) frame by frame |
-| 5 | `pipeline/compose.py` | Cut picture and voice, punch-ins, zoom blur, b-roll, keywords, logo, -16 LUFS, encode |
+| 5 | `pipeline/compose.py` | Cut picture and voice, `pipeline/sound.py` music and tick, punch-ins, zoom blur, b-roll, keywords, logo, -16 LUFS, encode |
 
 ## Setup
 Run from this folder. It is self-contained, so it can be copied as one directory. It also needs Node.js, FFmpeg and ffprobe.

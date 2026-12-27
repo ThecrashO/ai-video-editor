@@ -83,7 +83,7 @@ ChatGPT၊ Claude စတဲ့ app တွေမှာ သုံးနိုင�
 
 ## Local renderer for editing agents
 
-Use Python 3.10+, FFmpeg with libx264 and ffprobe. From the repository root, point to a private working folder containing a single SDR video with speech.
+Use Python 3.10+, FFmpeg with libx264 and ffprobe. From the repository root, point to a private working folder containing a single video with speech. HDR phone video is converted to SDR.
 
 ```sh
 python skills/ai-video-editor/scripts/render.py private/source.mp4 private/preview.mp4 --trim-pauses
@@ -100,4 +100,4 @@ The first pass is an intermediate. Finish it with the audio workflow above. The 
 ## Optional tools and tests
 
 - [Cut Desk](docs/cut-desk.md) is the separate SRT-based utility in `index.html`. It exports EDL, subtitles and frame-based JSON. Its JSON is not a renderer plan.
-- Run `python tests/smoke.py` for generated video checks and `node test.cjs` for Cut Desk. These tests verify technical behavior only. Human approval is a separate step.
+- Run `python tests/smoke.py` for generated video checks, `python tests/styles.py` for the style pipelines (needs numpy and OpenCV) and `node test.cjs` for Cut Desk. These tests verify technical behavior only. Human approval is a separate step.

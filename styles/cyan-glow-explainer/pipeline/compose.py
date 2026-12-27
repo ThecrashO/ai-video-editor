@@ -4,7 +4,8 @@
      convert to the output frame rate and fill the 9:16 frame.
   2. Per frame (OpenCV): hard punch-in framing (100% / 115%, no ease), the one
      Zoom-Blur Switch, Blue 3D Motion B-roll, Cyan Glow Keywords, Corner Logo.
-  3. Voice: high-pass, loudness-normalised to -16 LUFS, peaks under -1.5 dBTP.
+  3. Voice: high-pass, loudness-normalised to -16 LUFS; then sound.py adds the ducked
+     instrumental and the tick on the first keyword.
 
 Usage:  python pipeline/compose.py config.json [scale]   (needs timeline + rendered frames)
 """
@@ -20,7 +21,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # style fold
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
-from edit.common import load_config, resolve, work  # noqa: E402
+from edit.common import load_config, resolve, sdr_filter, work  # noqa: E402
+
+import sound  # noqa: E402
 
 BASE_W, BASE_H = 2160, 3840
 
@@ -34,8 +37,10 @@ def cut_source(cfg, tl, W, H):
         parts.append(f"[0:v]trim={s}:{e},setpts=PTS-STARTPTS[v{i}];[0:a]atrim={s}:{e},asetpts=PTS-STARTPTS[a{i}];")
         ins.append(f"[v{i}][a{i}]")
     n = len(tl["keeps"])
+    sdr = sdr_filter(resolve(cfg, cfg["video"]))
+    sdr = sdr + "," if sdr else ""
     fc = "".join(parts) + "".join(ins) + f"concat=n={n}:v=1:a=1[cv][ca];" + \
-        f"[cv]fps={fps},scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H},setsar=1[v];" + \
+        f"[cv]{sdr}fps={fps},scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H},setsar=1[v];" + \
         f"[ca]highpass=f=80,loudnorm=I={a.get('lufs', -16)}:TP=-1.5:LRA={a.get('lra', 7)},aresample=48000[a]"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", resolve(cfg, cfg["video"]), "-filter_complex", fc,
                     "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-preset", "veryfast", "-crf", "12",
@@ -119,6 +124,7 @@ def render(cfg, scale=1.0):
     W, H = int(BASE_W * scale) // 2 * 2, int(BASE_H * scale) // 2 * 2
     fps = tl["fps"]
     cut_source(cfg, tl, W, H)
+    audio = sound.mix(cfg, tl, work(cfg, "cut.mp4"))
     caps = frame_list(work(cfg, "cap/list.json"))
     brs = frame_list(work(cfg, "broll/list.json"))
     logo = load_logo(cfg, W)
@@ -127,10 +133,9 @@ def render(cfg, scale=1.0):
     dec = subprocess.Popen(["ffmpeg", "-v", "error", "-i", work(cfg, "cut.mp4"), "-f", "rawvideo",
                             "-pix_fmt", "bgr24", "-"], stdout=subprocess.PIPE, bufsize=10 ** 8)
     enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}",
-                            "-r", str(fps), "-i", "-", "-i", work(cfg, "cut.mp4"), "-map", "0:v", "-map", "1:a",
+                            "-r", str(fps), "-i", "-", "-i", audio, "-map", "0:v", "-map", "1:a",
                             "-c:v", "libx264", "-preset", cfg.get("output", {}).get("preset", "medium"),
-                            "-crf", "16", "-pix_fmt", "yuv420p", "-c:a", "copy", "-movflags", "+faststart",
-                            "-shortest", out], stdin=subprocess.PIPE)
+                            "-crf", "16", "-pix_fmt", "yuv420p", "-c:a", "copy", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
     cap_cache, br_cache = Cache(W, H), Cache(W, H)
     fade = cfg.get("broll_fade", 0.15)
     nf = int(round(tl["outdur"] * fps))

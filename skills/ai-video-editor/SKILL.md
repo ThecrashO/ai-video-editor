@@ -53,7 +53,7 @@ python scripts/render.py source.mp4 final.mp4 --plan plan.json --full
 
 For a speech-only request to reduce long pauses, use `python scripts/render.py source.mp4 preview.mp4 --trim-pauses`. Review the printed ranges. Quiet speech can trigger detection and continuous music can hide pauses. Avoid this mode for dramatic timing. No SRT is needed.
 
-The bundled renderer implements cuts, reordering and pause reduction. It preserves the first audio track if present and produces SDR H.264/AAC MP4. Use ordinary SDR clips with synchronized streams. Avoid HDR, multitrack mixes or long complex timelines in this helper. The cutting pass does not infer story, transcribe, reframe, caption, grade, mix or animate. For those operations use an available NLE or explicitly list the remaining work. Do not claim an effect was applied based on a style instruction.
+The bundled renderer implements cuts, reordering and pause reduction. It preserves the first audio track if present and produces SDR H.264/AAC MP4. HDR phone clips (HLG or PQ) are tone-mapped to SDR, which needs FFmpeg with zscale. Use clips with synchronized streams. Avoid multitrack mixes or long complex timelines in this helper. The cutting pass does not infer story, transcribe, reframe, caption, grade, mix or animate. For those operations use an available NLE or explicitly list the remaining work. Do not claim an effect was applied based on a style instruction.
 
 ## Optional transcript route
 
