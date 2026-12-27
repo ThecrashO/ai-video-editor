@@ -16,6 +16,7 @@
 | [Yellow Punch Reel](yellow-punch-reel/SKILL.md) | v1 | လူသစ်ဆွဲဖို့ ဒေါင်လိုက် reels: ရလဒ်ကို ပထမဆုံး frame မှာပြ၊ ရှော့ပြောင်းတိုင်း zoom punch၊ အမည်းဘောင် အဖြူစာတန်းကြီးနဲ့ အဝါ keyword တစ်လုံး၊ နာမည်ဝါးတဲ့စနစ်၊ မူရင်း beat နဲ့ whoosh။ Render code ပါတယ် |
 | [Marker Board Lesson](marker-board-lesson/SKILL.md) | v1 | ရွေးချယ်စရာ၊ နှိုင်းယှဉ်ချက်၊ အဆင့်တွေ ရှင်းပြဖို့ ဒေါင်လိုက် သင်ခန်းစာ: ပြောသူက ဘုတ်ဖြူပေါ်က ဘောင်ထဲဝင်၊ မင်တံက စကားနဲ့အတူ ရေးပြဆွဲပြ၊ အစိမ်း (အကျိုး) / အနီ (သတိ) / အပြာ (အဓိက)၊ piano နဲ့ မင်တံရေးသံ။ Render code ပါတယ် |
 | [Chat Pop Story](chat-pop-story/SKILL.md) | v1 | ဖောက်သည်မေးခွန်း၊ အရောင်းအခြေအနေ၊ ပြန်ဖြေနည်း ပြဖို့ ဒေါင်လိုက် videos: မျက်နှာအပြည့်အောက်မှာ chat message တွေ စကားနဲ့ကိုက် တက်လာ၊ စာရိုက်နေတဲ့ အစက် ၃ စက်၊ လူပြောင်းရင် swipe၊ မူရင်း message သံနဲ့ lo-fi။ Render code ပါတယ် |
+| [Night to Dawn Story](night-to-dawn-story/SKILL.md) | v1 | စိတ်ခွန်အား၊ အရင်နဲ့အခု၊ brand ဇာတ်လမ်း၊ course trailer အတွက် ဒေါင်လိုက် videos: ရုပ်ရှင်အရောင်နဲ့ ပြောသူ၊ အလွှာလိုက်ရွေ့တဲ့ ပုံဆွဲမြင်ကွင်းများ၊ ပြောင်းလဲတဲ့ စကားလုံးမှာ ညပြာကနေ နေထွက်ရောင်၊ serif စာတန်း၊ မူရင်း ရုပ်ရှင်တေးဂီတ။ Render code ပါတယ် |
 
 [၁၀ စက္ကန့် စမ်းထုတ်ရန်](../prompts/test-edit/README.md) · [အတည်ပြုပုံ](../prompts/review.md)
 

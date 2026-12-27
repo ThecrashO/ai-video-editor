@@ -31,8 +31,9 @@
 5. Yellow Punch Reel — ရလဒ်အရင်ပြ၊ မြန်မြန်ဖြတ်၊ အဝါ keyword တစ်လုံးနဲ့ စာတန်းကြီး
 6. Marker Board Lesson — ဘုတ်ဖြူပေါ်မှာ မင်တံနဲ့ ရေးပြဆွဲပြ၊ ကိုယ်က ပုံထဲမှာ ပါ
 7. Chat Pop Story — ကိုယ်ပြောတဲ့ မေးခွန်းနဲ့ အဖြေတွေ chat message အဖြစ် တက်လာ
-8. TEST-EDIT — Viral Reel စတဲ့ ပုံစံကို ၁၀ စက္ကန့် စမ်းရန်
-9. Custom — ကိုယ်ကြိုက်တဲ့ပုံစံ ပြောရန် သို့မဟုတ် Reference ပေးရန်
+8. Night to Dawn Story — ရုပ်ရှင်ဆန်ဆန်၊ ပုံဆွဲမြင်ကွင်းတွေနဲ့ ဖြတ်ဆက်၊ ညကနေ နေထွက်ချိန်ဆီ
+9. TEST-EDIT — Viral Reel စတဲ့ ပုံစံကို ၁၀ စက္ကန့် စမ်းရန်
+10. Custom — ကိုယ်ကြိုက်တဲ့ပုံစံ ပြောရန် သို့မဟုတ် Reference ပေးရန်
 
 
 Video မထုတ်ခင် ရိုက်ကွက်နဲ့ အချိန်ပါတဲ့ storyboard ပုံကို ဦးစွာ ပြပါ။ စာရင်းဇယားတစ်ခုတည်းနဲ့ မလုံလောက်ပါ။ [Storyboard လမ်းညွှန်](prompts/storyboard.md)
@@ -77,7 +78,7 @@ ChatGPT၊ Claude စတဲ့ app တွေမှာ သုံးနိုင�
 | “ဒီ version ကို Skill အဖြစ် သိမ်းပါ” | ပြန်သုံးလို့ရမယ့် ဆုံးဖြတ်နည်း၊ tool နဲ့ စစ်ဆေးနည်းတွေကို [skills](skills/README.md) ထဲ ထည့်ပါ။ |
 | “မကြိုက်ဘူး၊ ရပ်ပါ” | အတည်ပြုထားတဲ့ စုစည်းမှုထဲ မထည့်ပါနဲ့။ |
 
-[စမ်းသပ်မှု အတည်ပြုနည်း](prompts/review.md) · အတည်ပြုထားတဲ့ Style: [Gold Glow Talking Head v1](styles/gold-glow-talking-head.md) · [Orange Shine Talking Head v1](styles/orange-shine-talking-head/SKILL.md) · [Cyan Glow Explainer v1](styles/cyan-glow-explainer/SKILL.md) · [Sticky Note Lesson v1](styles/sticky-note-lesson/SKILL.md) · [Yellow Punch Reel v1](styles/yellow-punch-reel/SKILL.md) · [Marker Board Lesson v1](styles/marker-board-lesson/SKILL.md) · [Chat Pop Story v1](styles/chat-pop-story/SKILL.md)
+[စမ်းသပ်မှု အတည်ပြုနည်း](prompts/review.md) · အတည်ပြုထားတဲ့ Style: [Gold Glow Talking Head v1](styles/gold-glow-talking-head.md) · [Orange Shine Talking Head v1](styles/orange-shine-talking-head/SKILL.md) · [Cyan Glow Explainer v1](styles/cyan-glow-explainer/SKILL.md) · [Sticky Note Lesson v1](styles/sticky-note-lesson/SKILL.md) · [Yellow Punch Reel v1](styles/yellow-punch-reel/SKILL.md) · [Marker Board Lesson v1](styles/marker-board-lesson/SKILL.md) · [Chat Pop Story v1](styles/chat-pop-story/SKILL.md) · [Night to Dawn Story v1](styles/night-to-dawn-story/SKILL.md)
 
 ## Editing လေ့လာရန်
 
@@ -104,4 +105,4 @@ The first pass is an intermediate. Finish it with the audio workflow above. The 
 ## Optional tools and tests
 
 - [Cut Desk](docs/cut-desk.md) is the separate SRT-based utility in `index.html`. It exports EDL, subtitles and frame-based JSON. Its JSON is not a renderer plan.
-- Run `python tests/smoke.py` for generated video checks, `python tests/styles.py` for the style pipelines (needs numpy and OpenCV) and `node test.cjs` for Cut Desk. These tests verify technical behavior only. Human approval is a separate step.
+- Run `python tests/smoke.py` for generated video checks, `python tests/styles.py` for the style pipelines (needs numpy, SciPy and OpenCV) and `node test.cjs` for Cut Desk. These tests verify technical behavior only. Human approval is a separate step.
