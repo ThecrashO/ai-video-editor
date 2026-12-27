@@ -7,7 +7,7 @@ Video တစ်ဖိုင်နဲ့ စမ်းချင်တဲ့ပု�
 | [Viral Reel](01-viral-reel.md) | ပထမ ၂ စက္ကန့်အတွင်း ဘာအကြောင်းလဲ သိရသလား။ |
 | [Cinematic Blue](02-cinematic-blue.md) | အပြာသန်းနေတဲ့ အရိပ်ကြားမှာ အသားအရောင် သဘာဝကျသေးလား။ |
 | [Speed Ramp](03-speed-ramp.md) | အရှိန်ပြောင်းချိန် လှုပ်ရှားမှု တုန်နေသလား။ Impact sound တိကျလား။ |
-| [Gold Glow Talking Head](04-gold-glow.md) | စာလုံးထွက်ချိန်နဲ့ စကားသံ ကိုက်သလား။ Glow ကြောင့် သရတွေ ဖတ်ရခက်သလား။ |
+| [Gold Glow Talking Head](04-gold-glow.md) · [Approved v1](../../styles/gold-glow-talking-head.md) | စာလုံးထွက်ချိန်နဲ့ စကားသံ ကိုက်သလား။ Glow ကြောင့် သရတွေ ဖတ်ရခက်သလား။ |
 | [Tutorial / Screen Demo](05-screen-tutorial.md) | Pause မလုပ်ဘဲ နောက်ကလိုက်လုပ်နိုင်လား။ |
 | [Course / Podcast](06-course-podcast.md) | အသက်ရှူချိန် သဘာဝကျလား။ အဓိပ္ပာယ်ပြောင်းသွားသလား။ |
 | [Product Commercial](07-product-commercial.md) | အသံပိတ်ကြည့်ရင် အကျိုးကျေးဇူးကို မြင်နိုင်လား။ |

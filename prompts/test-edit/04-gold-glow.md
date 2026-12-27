@@ -2,6 +2,8 @@
 
 **Draft** · Copy the block below with one source video.
 
+Approved result: [Style · Gold Glow Talking Head v1](../../styles/gold-glow-talking-head.md). Use the Style for real edits; this draft stays as the original test.
+
 ```text
 TEST-EDIT 04-gold-glow v1
 ပေးထားတဲ့ video တစ်ဖိုင်ကို ကိုယ်တိုင်ကြည့်ပြီး အသံရှိရင် နားထောင်ပါ။ Gold Glow Talking Head ပုံစံကို စမ်းကြည့်ဖို့ ၁၀ စက္ကန့် MP4 တစ်ဖိုင်ပဲ ထုတ်ပေးပါ။ SRT နဲ့ JSON ကို ကျွန်တော့်ဆီက မတောင်းပါနဲ့။ မူရင်းဖိုင် မပြောင်းပါနဲ့။

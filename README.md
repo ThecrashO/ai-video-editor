@@ -21,7 +21,7 @@ ChatGPT၊ Claude စတဲ့ app တွေမှာ သုံးနိုင�
 | [Viral Reel](prompts/test-edit/01-viral-reel.md) | ပထမ ၂ စက္ကန့်အတွင်း ဘာအကြောင်းလဲ သိရသလား။ |
 | [Cinematic Blue](prompts/test-edit/02-cinematic-blue.md) | အပြာသန်းနေတဲ့ အရိပ်ကြားမှာ အသားအရောင် သဘာဝကျသေးလား။ |
 | [Speed Ramp](prompts/test-edit/03-speed-ramp.md) | အရှိန်ပြောင်းချိန် လှုပ်ရှားမှု တုန်နေသလား။ Impact sound တိကျလား။ |
-| [Gold Glow Talking Head](prompts/test-edit/04-gold-glow.md) | စာလုံးထွက်ချိန်နဲ့ စကားသံ ကိုက်သလား။ Glow ကြောင့် သရတွေ ဖတ်ရခက်သလား။ |
+| [Gold Glow Talking Head](prompts/test-edit/04-gold-glow.md) · [Approved Style v1](styles/gold-glow-talking-head.md) | စာလုံးထွက်ချိန်နဲ့ စကားသံ ကိုက်သလား။ Glow ကြောင့် သရတွေ ဖတ်ရခက်သလား။ |
 | [Tutorial / Screen Demo](prompts/test-edit/05-screen-tutorial.md) | Pause မလုပ်ဘဲ နောက်ကလိုက်လုပ်နိုင်လား။ |
 | [Course / Podcast](prompts/test-edit/06-course-podcast.md) | အသက်ရှူချိန် သဘာဝကျလား။ အဓိပ္ပာယ်ပြောင်းသွားသလား။ |
 | [Product Commercial](prompts/test-edit/07-product-commercial.md) | အသံပိတ်ကြည့်ရင် အကျိုးကျေးဇူးကို မြင်နိုင်လား။ |
@@ -36,7 +36,7 @@ ChatGPT၊ Claude စတဲ့ app တွေမှာ သုံးနိုင�
 | “ဒီ version ကို Skill အဖြစ် သိမ်းပါ” | ပြန်သုံးလို့ရမယ့် ဆုံးဖြတ်နည်း၊ tool နဲ့ စစ်ဆေးနည်းတွေကို [skills](skills/README.md) ထဲ ထည့်ပါ။ |
 | “မကြိုက်ဘူး၊ ရပ်ပါ” | အတည်ပြုထားတဲ့ စုစည်းမှုထဲ မထည့်ပါနဲ့။ |
 
-[စမ်းသပ်မှု အတည်ပြုနည်း](prompts/review.md) · အခုအချိန်မှာ အတည်ပြုထားတဲ့ look မရှိသေးပါ။
+[စမ်းသပ်မှု အတည်ပြုနည်း](prompts/review.md) · အတည်ပြုထားတဲ့ Style: [Gold Glow Talking Head v1](styles/gold-glow-talking-head.md)
 
 ## Editing လေ့လာရန်
 
