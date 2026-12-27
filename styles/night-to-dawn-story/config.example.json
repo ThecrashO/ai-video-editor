@@ -1,0 +1,27 @@
+{
+  "video": "raw.mp4",
+  "output": "edited.mp4",
+  "workdir": "work",
+  "fps": 30,
+  "duration": 10,
+
+  "segments": [[2.70, 4.82], [39.36, 42.86], [43.22, 47.28]],
+  "turn": 43.22,
+
+  "shots": [
+    {"at": 2.70, "crop": [40, 110, 400], "push": 0.045, "tone": "gold",
+     "text": [{"t": "Social media ကနေ", "at": 2.80}, {"t": "ငွေရှာချင်ပါတယ်", "at": 3.88, "key": true}]},
+    {"at": 39.36, "scene": "trend",
+     "text": [{"t": "Trend", "at": 39.66, "key": true}, {"t": "တစ်ခု ဖြစ်လာပြီဆိုရင်", "at": 39.88}]},
+    {"at": 40.72, "scene": "consumer",
+     "text": [{"t": "စားသုံးသူ", "at": 40.72, "key": true}, {"t": "အနေနဲ့", "at": 41.32}]},
+    {"at": 42.10, "crop": [84, 150, 372], "push": 0.05, "mood": 0.12,
+     "text": [{"t": "မနေဘဲ", "at": 42.16, "key": true}]},
+    {"at": 43.22, "scene": "creator",
+     "text": [{"t": "ဖန်တီးသူ", "at": 43.30, "key": true}, {"t": "အနေနဲ့ ပြောင်းလိုက်မယ်ဆိုရင်", "at": 43.72}]},
+    {"at": 46.26, "crop": [64, 120, 400], "push": -0.03,
+     "text": [{"t": "ငွေရှာလို့ ရတယ်", "at": 46.32, "key": true}]}
+  ],
+
+  "audio": {"voice_lufs": -16.5, "music_db": -12, "sfx_db": -5, "music_file": null}
+}

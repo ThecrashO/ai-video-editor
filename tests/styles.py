@@ -1,4 +1,4 @@
-"""Run python tests/styles.py from repo root. Synthetic signals only. Needs numpy, OpenCV and FFmpeg."""
+"""Run python tests/styles.py from repo root. Synthetic signals only. Needs numpy, SciPy, OpenCV and FFmpeg."""
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import json
@@ -209,3 +209,42 @@ with tempfile.TemporaryDirectory() as tmp:
     assert s(.5) > .2 and s(1.8) > .2 and s(1.1) < .02
 print('Chat Pop Story checks passed')
 """, str(P)], check=True)
+
+# Night to Dawn Story
+D = Path("styles/night-to-dawn-story").resolve()
+sp.run([sys.executable, "-c", """
+import json, sys, copy, tempfile, subprocess as sp
+from pathlib import Path
+root = Path(sys.argv[1]); sys.path.insert(0, str(root/'pipeline'))
+import cv2, numpy as np, compose, plan, sound
+js = (root/'pipeline/scenes.js').read_text(encoding='utf-8')
+assert all(js.count(f'{s}(t,cam)') == 1 and f'{s}:[{{' in js for s in plan.SCENES), 'a scene in plan.py is not drawn or has no camera move'
+with tempfile.TemporaryDirectory() as tmp:
+    raw = json.loads((root/'config.example.json').read_text(encoding='utf-8')); c = Path(tmp)/'c.json'
+    def build(**k):
+        c.write_text(json.dumps({**raw, **k})); cfg = plan.load(str(c)); return cfg, plan.build(cfg)
+    _, p = build()
+    assert p['turn'] == 5.62 and [s['start'] for s in p['shots']] == [0, 2.12, 3.48, 4.86, 5.62, 8.66] and not p['warnings'], p
+    assert [s['mood'] for s in p['shots']] == [0, 0, 0, .12, 1, 1]
+    def broken(f):
+        s = copy.deepcopy(raw['shots']); f(s); return s
+    for k in ({'turn': 41}, {'shots': broken(lambda s: s[1].update(scene='cat'))}, {'shots': broken(lambda s: s[0].pop('crop'))},
+              {'shots': broken(lambda s: s[1]['text'][0].update(at=41))}, {'shots': broken(lambda s: s.reverse())}):
+        try: build(**k)
+        except SystemExit: pass
+        else: raise AssertionError(k)
+    sp.run(['ffmpeg','-v','error','-f','lavfi','-i','testsrc2=s=464x848:r=30:d=5','-f','lavfi','-i','sine=f=300:d=5',
+            '-c:v','libx264','-c:a','aac',f'{tmp}/v.mp4'], check=True)
+    cfg, p = build(video='v.mp4', segments=[[.5, 4.5]], duration=4.4, turn=2.5, shots=[{'at': .5, 'crop': [40, 110, 400]}, {'at': 1.5, 'scene': 'trend'}, {'at': 2.5, 'crop': [40, 110, 400]}])
+    got = dict(compose.speaker(cfg, p)); assert sorted(got) == [*range(30), *range(60, 132)], sorted(got)
+    grey = np.full((1920, 1080, 3), 128, np.uint8); n, d = (compose.grade(grey, k)[800, 600].astype(int) for k in (0, 1))
+    assert n[2] > n[0] and d[0] > d[2] + 20, (n, d)
+    clear = f'{tmp}/0.png'; cv2.imwrite(clear, np.zeros((1920, 1080, 4), np.uint8)); g = compose.grains()
+    pic = np.full((1920, 1080, 3), 90, np.float32); light = lambda f: compose.finish(pic, f, p, clear, g)[600].mean()
+    assert light(0) > 45 and light(60) > light(40) + 80 and light(131) < 20 and compose.finish(pic, 40, p, clear, g)[:110].max() == 0
+    m = sound.score(p, np.random.default_rng(8)); e = lambda a, b: np.sqrt((m[int(a*48000):int(b*48000)]**2).mean())
+    assert len(m) == int(4.4*48000) and e(2.0, 2.6) > 1.5*e(1.93, 1.99)
+    out = sp.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0', sound.mix(cfg, p)])
+    assert abs(float(out)-4.4) < .02
+print('Night to Dawn Story checks passed')
+""", str(D)], check=True)
