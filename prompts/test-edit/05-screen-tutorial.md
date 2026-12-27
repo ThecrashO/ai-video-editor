@@ -1,0 +1,24 @@
+# TEST-EDIT · Tutorial / Screen Demo · v1
+
+**Draft** · Copy the block below with one source video.
+
+```text
+TEST-EDIT 05-screen-tutorial v1
+ပေးထားတဲ့ video တစ်ဖိုင်ကို ကိုယ်တိုင်ကြည့်ပြီး အသံရှိရင် နားထောင်ပါ။ Tutorial / Screen Demo ပုံစံကို စမ်းကြည့်ဖို့ ၁၀ စက္ကန့် MP4 တစ်ဖိုင်ပဲ ထုတ်ပေးပါ။ SRT နဲ့ JSON ကို ကျွန်တော့်ဆီက မတောင်းပါနဲ့။ မူရင်းဖိုင် မပြောင်းပါနဲ့။
+
+အောက်ကအချိန်တွေက output timeline အတွက်ပါ။ မူရင်းထဲက အကောင်းဆုံးအပိုင်းတွေကို လိုက်ရွေးပါ။
+00–02s  ပြင်ပြီးသားရလဒ်ကို ပြပါ။
+02–05s  လိုအပ်တဲ့ menu ကိုဖွင့်ပြပါ။
+05–08s  နှိပ်ရမယ့်ခလုတ်နဲ့ setting တန်ဖိုးကို မြင်အောင်ထားပါ။
+08–10s  ရလဒ်ပြောင်းသွားတာကို ပြန်ပြပါ။
+
+Story — Preserve prerequisites, clicks, settings, warnings and the verified result. Remove repeated attempts only.
+Picture — Show before and after, then follow the cursor. Zoom into small controls and hold until the label is readable. Avoid covering menus.
+Sound / text — Use short step labels and clean voice audio. Add a click only for a meaningful action.
+
+Keep the source aspect ratio unless requested otherwise. Adapt beat boundaries for complete speech. Use only available footage, preserve meaning and use original or cleared audio. Do not invent shots, claims or dialogue. Do not force filler or loops if the source is too short.
+Render 05-screen-tutorial-v1-preview.mp4 to private storage. Verify runtime within one frame of 10 seconds, review the joins and audio, then return the file, source ranges, actual effects and anything missing. If rendering or a defining effect is unavailable, clearly mark the test incomplete. A text plan alone is not a completed test.
+
+Review question — Pause မလုပ်ဘဲ နောက်ကလိုက်လုပ်နိုင်လား။
+ဒီပုံစံကို ထပ်ပြင်မလား၊ Style အဖြစ်သိမ်းမလား၊ Skill အဖြစ်သိမ်းမလား မေးပြီး ရပ်ပါ။ Full export မလုပ်ပါနဲ့။ အတည်မပြုခင် reusable style သို့မဟုတ် skill အဖြစ် မသိမ်းပါနဲ့။
+```

@@ -1,0 +1,24 @@
+# TEST-EDIT · Gold Glow Talking Head · v1
+
+**Draft** · Copy the block below with one source video.
+
+```text
+TEST-EDIT 04-gold-glow v1
+ပေးထားတဲ့ video တစ်ဖိုင်ကို ကိုယ်တိုင်ကြည့်ပြီး အသံရှိရင် နားထောင်ပါ။ Gold Glow Talking Head ပုံစံကို စမ်းကြည့်ဖို့ ၁၀ စက္ကန့် MP4 တစ်ဖိုင်ပဲ ထုတ်ပေးပါ။ SRT နဲ့ JSON ကို ကျွန်တော့်ဆီက မတောင်းပါနဲ့။ မူရင်းဖိုင် မပြောင်းပါနဲ့။
+
+အောက်ကအချိန်တွေက output timeline အတွက်ပါ။ မူရင်းထဲက အကောင်းဆုံးအပိုင်းတွေကို လိုက်ရွေးပါ။
+00–02s  စိတ်ဝင်စားစရာ မေးခွန်းနဲ့ စပါ။
+02–05s  စကားသံနဲ့ ကိုက်ပြီး ရွှေရောင် keyword တစ်ခု ထည့်ပါ။
+05–08s  အကြောင်းပြချက်နဲ့ ကိုက်တဲ့ B-roll တစ်ခု ပြပါ။
+08–10s  အနှစ်ချုပ်ကို တစ်ကြောင်းတည်းပြပါ။
+
+Story — Keep the hook, explanation and example. Flag one short key phrase per idea.
+Picture — Ease between 100% and 108% framing at sentence boundaries. Fade in supporting footage and use a single highlight card for lists.
+Sound / text — Set supporting text in white, keywords in warm gold with subtle glow. Check spoken word timing against audio before animating.
+
+Keep the source aspect ratio unless requested otherwise. Adapt beat boundaries for complete speech. Use only available footage, preserve meaning and use original or cleared audio. Do not invent shots, claims or dialogue. Do not force filler or loops if the source is too short.
+Render 04-gold-glow-v1-preview.mp4 to private storage. Verify runtime within one frame of 10 seconds, review the joins and audio, then return the file, source ranges, actual effects and anything missing. If rendering or a defining effect is unavailable, clearly mark the test incomplete. A text plan alone is not a completed test.
+
+Review question — စာလုံးထွက်ချိန်နဲ့ စကားသံ ကိုက်သလား။ Glow ကြောင့် သရတွေ ဖတ်ရခက်သလား။
+ဒီပုံစံကို ထပ်ပြင်မလား၊ Style အဖြစ်သိမ်းမလား၊ Skill အဖြစ်သိမ်းမလား မေးပြီး ရပ်ပါ။ Full export မလုပ်ပါနဲ့။ အတည်မပြုခင် reusable style သို့မဟုတ် skill အဖြစ် မသိမ်းပါနဲ့။
+```

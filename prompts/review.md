@@ -1,0 +1,25 @@
+# Preview → review → save
+
+## ၁။ Preview စစ်ပါ
+
+- ကိုယ်ရွေးထားတဲ့ source ကနေ ထုတ်ထားတဲ့ MP4 ကို တကယ်ဖွင့်ကြည့်ပါ။ ၁၀ စက္ကန့်နဲ့ တစ်ဖရိမ်ထက်ပိုမကွာရပါ။
+- စကားမပြတ်၊ အသံနဲ့ရုပ်ကိုက်၊ မြန်မာစာဖတ်ရပြီး လိုချင်တဲ့ effect တကယ်ပါလား စစ်ပါ။ မူရင်းမှာ အသံမပါရင် အဲဒီအချက်ကို မှတ်ပါ။
+- Test prompt ထဲက review question ကို ဖြေပါ။ Preview မရှိ၊ အဓိက effect မပါ၊ စစ်လို့မရသေးရင် **Incomplete** အဖြစ်ထားပါ။
+- သဘောမကျရင် မူရင်းကို မပြောင်းဘဲ version အသစ်နဲ့ ပြန်စမ်းပါ။ ဥပမာ “v2 မှာ စာတန်းကို သေးပေးပါ။ ကျန်တာ မပြောင်းဘဲ ၁၀ စက္ကန့် ထပ်ထုတ်ပါ။”
+
+## ၂။ ကြည့်ပြီးမှ တစ်မျိုးရွေးပါ
+
+**Style** က ပုံရိပ်နဲ့ အသံရဲ့ ပုံစံပါ။ ဖြတ်ချက်အရှိန်၊ စာတန်း၊ အရောင်နဲ့ အသံပေးပုံကို နောက်ဗီဒီယိုတွေမှာ ပြန်သုံးချင်ရင် ရွေးပါ။
+
+> ကြည့်ပြီး အတည်ပြုတယ်။ ဒီ ၁၀ စက္ကန့် preview ရဲ့ [နာမည် + version] ကို Style အဖြစ် သိမ်းပါ။ တကယ်သုံးထားတဲ့ setting တွေပဲ ထည့်ပါ။
+
+**Skill** က ထပ်ခါထပ်ခါ လုပ်ခိုင်းမယ့် အလုပ်နည်းပါ။ ဘယ်လိုအပိုင်းရွေးမယ်၊ ဘာနဲ့ render မယ်၊ ရလဒ်ကို ဘယ်လိုစစ်မယ်ဆိုတာပါ ပြန်သုံးချင်ရင် ရွေးပါ။
+
+> ကြည့်ပြီး အတည်ပြုတယ်။ [နာမည် + version] ထုတ်ခဲ့တဲ့ workflow ကို Skill အဖြစ်သိမ်းပါ။ Input၊ ဆုံးဖြတ်နည်း၊ လုပ်ဆောင်ချက်၊ tool မရှိရင် လုပ်နည်းနဲ့ စမ်းသပ်ချက်ပါ ထည့်ပါ။
+
+## ၃။ AI editor instructions
+
+1. Record prompt ID and version, actual duration, measured frame rate, implemented edits, limitations and user decision privately. If a revision changes the look, render and review again. If a user says only “looks good”, ask which reusable form they want.
+2. For Style, create `styles/<slug>.md` with intended use, pacing, picture, color, typography, sound, parameters, exceptions and version. For Skill, create `skills/<slug>/SKILL.md` with name and description in YAML front matter, trigger, inputs, decisions, execution, fallback, output and acceptance test. Choose only the requested form.
+3. Keep the original test version traceable. Add a link to the relevant index. Record tested scope accurately. A ten-second example does not validate every length or medium.
+4. Only publish generic instructions with the user's authorization. Never include private source paths, identifiable client material, transcripts or actual review videos in this public repository. A request to save a style does not authorize a full-length render.

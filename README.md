@@ -1,50 +1,66 @@
-# AI Video Editor · Cut Desk
+# AI Video Editor
 
-**မြန်မာနဲ့ English စကားပြောဗီဒီယိုတွေကို AI နဲ့ အကြမ်းဖြတ်ဖို့ ကူညီပေးတဲ့ tool ပါ။** Browser ထဲမှာ ဖွင့်သုံးနိုင်ပြီး ကိုယ်ပိုင် API key မလိုပါဘူး။
+**Video တစ်ဖိုင်ပေးပါ။ Prompt တစ်ခုရွေးပါ။ ၁၀ စက္ကန့် စမ်းထုတ်ပြီး ကြိုက်မှ Style ဒါမှမဟုတ် Skill အဖြစ် သိမ်းပါ။**
 
-[Download ZIP](https://github.com/ThecrashO/ai-video-editor/archive/refs/heads/main.zip) · [AI skill](skills/ai-video-editor/SKILL.md) · [Style guide](skills/ai-video-editor/references/styles.md)
+[စမ်းသုံးရန် Prompt ၈ ခု](prompts/test-edit/README.md) · [AI အတွက် လမ်းညွှန်](skills/ai-video-editor/SKILL.md) · [Download ZIP](https://github.com/ThecrashO/ai-video-editor/archive/refs/heads/main.zip)
 
-## Skill ဆိုတာ ဘာလဲ
+## အရင်ဆုံး ဒီလိုစမ်းပါ
 
-Skill ဆိုတာ AI ကို editor တစ်ယောက်လို အလုပ်လုပ်ဖို့ ပေးထားတဲ့ လမ်းညွှန်ပါ။ ဘယ်စကားကို ချန်မလဲ၊ ဘယ်နေရာမှာ B-roll ထည့်မလဲ၊ စာတန်းနဲ့ အသံကို ဘယ်လိုချိန်မလဲဆိုတာ ဆုံးဖြတ်ဖို့ သုံးပါတယ်။ Skill ဖိုင်တစ်ခုတည်းနဲ့ Resolve ကို အလိုအလျောက် မထိန်းချုပ်နိုင်ပါဘူး။
+Video ကြည့်နိုင်ပြီး ဖိုင်ထုတ်ပေးနိုင်တဲ့ AI app မှာ ဒီ repo ကို ချိတ်ပါ။ Repo ဖတ်လို့မရရင် ZIP ဖြည်ပြီး လိုအပ်တဲ့ ဖိုင်တွေကို app က လက်ခံတဲ့နည်းနဲ့ တစ်ကြိမ်ပေးပါ။ နောက်တစ်ဆင့်မှာ ကိုယ့်ဗီဒီယိုကို AI app ထဲ ထည့်ပြီး ဒီလိုပြောပါ။
 
-## တစ်မိနစ်အတွင်း စမ်းကြည့်မယ်
+> AGENTS.md ကို ဖတ်ပြီး TEST-EDIT 01 Viral Reel ကို ဒီဗီဒီယိုနဲ့ စမ်းပါ။ အကောင်းဆုံးအပိုင်းတွေ ရွေးပြီး အသံပါ ၁၀ စက္ကန့် MP4 တစ်ခု ထုတ်ပေးပါ။ Preview ကြည့်ပြီးမှ ဘယ်လိုသိမ်းမလဲ ဆုံးဖြတ်မယ်။
 
-1. ZIP ကိုဖြည်ပြီး **index.html** ကို Chrome သို့မဟုတ် Edge မှာဖွင့်ပါ။
-2. **Load demo → Apply selection** နှိပ်ပါ။ နမူနာထဲမှာ ပြန်စမယ့် စကားကို ဖြတ်ဖို့ ဒုတိယစာကြောင်းကို ဖြုတ်ထားပါတယ်။
-3. ကျန်တဲ့ ၁၊ ၃၊ ၄ ကို စစ်ပြီး **Retimed SRT** နဲ့ **Video EDL** ကို ဒေါင်းပါ။ 25 fps မှာ ၇.၄၈ စက္ကန့်ရပါတယ်။
+ChatGPT၊ Claude စတဲ့ app တွေမှာ သုံးနိုင်တဲ့ tool ကွာနိုင်ပါတယ်။ GitHub link ဖတ်နိုင်ရုံနဲ့ video render လုပ်လို့မရပါ။ ဒီ repo က AI editor အတွက် လမ်းညွှန်၊ prompt နဲ့ local rendering script တွေ စုထားတဲ့နေရာပါ။ ကိုယ့် footage ကို ဒီ public repo ထဲ မတင်ပါနဲ့။
 
-## ကိုယ့်ဗီဒီယိုနဲ့ AI ကို တွဲသုံးနည်း
+## Test-edit library
 
-1. ကင်မရာတစ်လုံးက ရိုက်ထားတဲ့ clip တစ်ခုအတွက် UTF-8 SRT ဖိုင်ထုတ်ပါ။ ပထမ frame ကို ၀ စက္ကန့်လို့ သတ်မှတ်ထားရပါမယ်။
-2. **Source** မှာ မူရင်းဖိုင်နာမည်၊ frame rate နဲ့ source start ကိုထည့်ပါ။ SRT ဖိုင်ရွေးပါ။ စာသားကို paste လုပ်ရင် **Read cues** နှိပ်ပါ။
-3. Style နဲ့ လိုချင်တဲ့ကြာချိန် ရွေးပြီး **Prepare prompt** နှိပ်ပါ။ ရွေးပေးထားတဲ့စာကို ကူးပြီး ChatGPT ထဲ ပို့ပါ။ Client ခွင့်ပြုထားတဲ့ စာသားကိုပဲ မျှဝေပါ။
-4. AI ပြန်ပေးတဲ့ [JSON နမူနာ](examples/selection.json) လို စာသားကို ပြန်ထည့်ပြီး **Apply selection** နှိပ်ပါ။ အဓိပ္ပာယ်မပျက်အောင် စာကြောင်းတွေ ပြန်ရွေးနိုင်ပါတယ်။
-5. **Video EDL** ကို Resolve မှာ timeline အသစ်အဖြစ် စမ်းသွင်းပါ။ မူရင်း clip နဲ့ ပြန်ချိတ်ပြီး အသံကို sync စစ်ပါ။ **Retimed SRT** ကို timeline အစမှာတင်ပါ။ **Cut plan JSON** ထဲက မှတ်ချက်အတိုင်း B-roll၊ စာတန်းအရောင်နဲ့ effect တွေ ထည့်ပါ။
+အောက်က ၈ ခုလုံးက **စမ်းသပ်ဆဲ prompt** တွေပါ။ တစ်ခုချင်းစီမှာ ၀–၂၊ ၂–၅၊ ၅–၈၊ ၈–၁၀ စက္ကန့်အတွက် သီးခြားညွှန်ကြားချက်နဲ့ စစ်ရမယ့် မေးခွန်းပါပါတယ်။
 
-## Style ရွေးရန်
-
-| Style | သုံးသင့်တဲ့အလုပ် |
+| Test prompt | Preview ကြည့်ပြီး စစ်ရန် |
 | --- | --- |
-| Viral Reel | TikTok, Reels, Shorts |
-| Cinematic Blue | Lifestyle, travel, mood |
-| Speed Ramp | Action, gadgets, sports |
-| Gold Glow Talking Head | Creator tips and keyword captions |
-| Tutorial / Screen Demo | Software tutorials |
-| Course / Podcast | Lessons and interviews |
-| Product Commercial | Product demos and ads |
-| Reverse Edit | Before/after reveals |
+| [Viral Reel](prompts/test-edit/01-viral-reel.md) | ပထမ ၂ စက္ကန့်အတွင်း ဘာအကြောင်းလဲ သိရသလား။ |
+| [Cinematic Blue](prompts/test-edit/02-cinematic-blue.md) | အပြာသန်းနေတဲ့ အရိပ်ကြားမှာ အသားအရောင် သဘာဝကျသေးလား။ |
+| [Speed Ramp](prompts/test-edit/03-speed-ramp.md) | အရှိန်ပြောင်းချိန် လှုပ်ရှားမှု တုန်နေသလား။ Impact sound တိကျလား။ |
+| [Gold Glow Talking Head](prompts/test-edit/04-gold-glow.md) | စာလုံးထွက်ချိန်နဲ့ စကားသံ ကိုက်သလား။ Glow ကြောင့် သရတွေ ဖတ်ရခက်သလား။ |
+| [Tutorial / Screen Demo](prompts/test-edit/05-screen-tutorial.md) | Pause မလုပ်ဘဲ နောက်ကလိုက်လုပ်နိုင်လား။ |
+| [Course / Podcast](prompts/test-edit/06-course-podcast.md) | အသက်ရှူချိန် သဘာဝကျလား။ အဓိပ္ပာယ်ပြောင်းသွားသလား။ |
+| [Product Commercial](prompts/test-edit/07-product-commercial.md) | အသံပိတ်ကြည့်ရင် အကျိုးကျေးဇူးကို မြင်နိုင်လား။ |
+| [Reverse Edit](prompts/test-edit/08-reverse-edit.md) | အသံကို ရှေ့တိုင်းထားပြီး လှုပ်ရှားမှု နောက်ပြန်သွားတာ ချောမွေ့လား။ |
 
-## Using the skill independently
+## ကြည့်ပြီး ဘယ်လိုဆက်လုပ်မလဲ
 
-Give your AI assistant [SKILL.md](skills/ai-video-editor/SKILL.md), [styles.md](skills/ai-video-editor/references/styles.md) and a transcript together. Example prompt:
+| ကိုယ်ပြောလိုက်တာ | AI လုပ်ရမယ့်အလုပ် |
+| --- | --- |
+| “စာတန်းသေးပြီး v2 ထပ်စမ်းပါ” | ပြင်ထားတဲ့ ၁၀ စက္ကန့် preview ပြန်ထုတ်ပါ။ |
+| “ဒီ version ကို Style အဖြစ် သိမ်းပါ” | အတည်ပြုထားတဲ့ အရောင်၊ စာတန်း၊ ဖြတ်ချက်၊ အသံပေးပုံကို [styles](styles/README.md) ထဲ မှတ်ပါ။ |
+| “ဒီ version ကို Skill အဖြစ် သိမ်းပါ” | ပြန်သုံးလို့ရမယ့် ဆုံးဖြတ်နည်း၊ tool နဲ့ စစ်ဆေးနည်းတွေကို [skills](skills/README.md) ထဲ ထည့်ပါ။ |
+| “မကြိုက်ဘူး၊ ရပ်ပါ” | အတည်ပြုထားတဲ့ စုစည်းမှုထဲ မထည့်ပါနဲ့။ |
 
-> ဒီ SRT ကို Viral Reel ပုံစံနဲ့ စက္ကန့် ၃၀ အကြမ်းဖြတ်ပေးပါ။ Cut Desk အတွက် JSON ပဲ ပြန်ပေးပါ။ notes ထဲမှာ B-roll နဲ့ caption ထည့်ရမယ့် cue နံပါတ်တွေ မြန်မာလိုရေးပါ။
+[စမ်းသပ်မှု အတည်ပြုနည်း](prompts/review.md) · အခုအချိန်မှာ အတည်ပြုထားတဲ့ look မရှိသေးပါ။
 
-## Technical limits
+## Editing လေ့လာရန်
 
-- Local browser app. The AI step uses manual copy and paste. No server, telemetry, automatic model calls or video rendering. Reloading clears your work.
-- One constant-rate source at 24, 25 or 30 fps, non-drop only. Enter the media start timecode as total frames, e.g. 90000 for 01:00:00:00 at 25 fps. Most zero-based clips use 0.
-- Plain non-overlapping SRT cues. IDs follow block order. Boundaries round to the closest frame. Every gap is removed, even between selected cues. Restore breathing room and check sync in the editor.
-- Experimental CMX-style video-only EDL with AX reel, clip-name comments, and record start 01:00:00:00. Match by filename and timecode. SRT is relative to timeline start. The JSON uses exclusive end frames and zero-relative record frames. Test relinking before committing to a long edit. No automatic audio conform, retiming effects or transitions.
-- Run `node test.cjs` with Node.js 18+ for parser, cue validation, timing and export checks. No packages required.
+- [Video editing အခြေခံ](skills/ai-video-editor/references/fundamentals.md) — shot, cut, pacing, audio, color, captions
+- [Agent တာဝန် ၈ မျိုး](skills/ai-video-editor/references/agents.md) — footage စစ်တာကနေ preview ပြန်စစ်တဲ့အထိ AI တစ်ခုတည်းက အဆင့်လိုက်လုပ်နိုင်တဲ့ တာဝန်များ
+- [AI နဲ့ လက်တွေ့တည်းဖြတ်နည်း](skills/ai-video-editor/references/workflows.md) — Reel၊ ကြော်ငြာ၊ သင်ခန်းစာအတွက် နမူနာများ
+
+## Local renderer for editing agents
+
+Use Python 3.10+, FFmpeg with libx264 and ffprobe. From the repository root, point to a private working folder containing a single SDR video with speech.
+
+```sh
+python skills/ai-video-editor/scripts/render.py private/source.mp4 private/preview.mp4 --trim-pauses
+```
+
+For editorial decisions, the agent writes source ranges in seconds to a private plan such as `{"ranges":[[12,14],[3,11]]}` and runs the command below. The example assumes at least 14 seconds of source media.
+
+```sh
+python skills/ai-video-editor/scripts/render.py private/source.mp4 private/preview-v2.mp4 --plan private/plan.json
+```
+
+The helper cuts and reorders sections with audio. It caps previews at ten seconds and does not pad short material. It does not run an AI model, apply a complete style, grade, animate, add captions or control Resolve. Those steps require an agent with suitable tools. A basic cut alone cannot validate a look that needs additional effects.
+
+## Optional tools and tests
+
+- [Cut Desk](docs/cut-desk.md) is the separate SRT-based utility in `index.html`. It exports EDL, subtitles and frame-based JSON. Its JSON is not a renderer plan.
+- Run `python tests/smoke.py` for generated video checks and `node test.cjs` for Cut Desk. These tests verify technical behavior only. Human approval is a separate step.

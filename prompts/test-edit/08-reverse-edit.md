@@ -1,0 +1,24 @@
+# TEST-EDIT · Reverse Edit · v1
+
+**Draft** · Copy the block below with one source video.
+
+```text
+TEST-EDIT 08-reverse-edit v1
+ပေးထားတဲ့ video တစ်ဖိုင်ကို ကိုယ်တိုင်ကြည့်ပြီး အသံရှိရင် နားထောင်ပါ။ Reverse Edit ပုံစံကို စမ်းကြည့်ဖို့ ၁၀ စက္ကန့် MP4 တစ်ဖိုင်ပဲ ထုတ်ပေးပါ။ SRT နဲ့ JSON ကို ကျွန်တော့်ဆီက မတောင်းပါနဲ့။ မူရင်းဖိုင် မပြောင်းပါနဲ့။
+
+အောက်ကအချိန်တွေက output timeline အတွက်ပါ။ မူရင်းထဲက အကောင်းဆုံးအပိုင်းတွေကို လိုက်ရွေးပါ။
+00–02s  ပြီးသွားတဲ့ရလဒ်ကို ပြပါ။
+02–05s  စကားမပါတဲ့ လှုပ်ရှားမှုတစ်ခုကို နောက်ပြန်ဖွင့်ပါ။
+05–08s  ပုံမှန်ဦးတည်ချက်နဲ့ လုပ်ဆောင်ပုံကို ပြန်ပြပါ။
+08–10s  နောက်ဆုံးပုံနဲ့ အဖွင့်ပုံကို ကိုက်အောင်ထားပါ။
+
+Story — Select a visually surprising outcome, then the setup and process. Keep narration in natural order.
+Picture — Preview the finished result, reverse only a clean action insert, then replay forward to reveal the method. Check hands and physics at the transition.
+Sound / text — Keep dialogue forward. Reverse an original movement sound only if useful and land on a natural sync point.
+
+Keep the source aspect ratio unless requested otherwise. Adapt beat boundaries for complete speech. Use only available footage, preserve meaning and use original or cleared audio. Do not invent shots, claims or dialogue. Do not force filler or loops if the source is too short.
+Render 08-reverse-edit-v1-preview.mp4 to private storage. Verify runtime within one frame of 10 seconds, review the joins and audio, then return the file, source ranges, actual effects and anything missing. If rendering or a defining effect is unavailable, clearly mark the test incomplete. A text plan alone is not a completed test.
+
+Review question — အသံကို ရှေ့တိုင်းထားပြီး လှုပ်ရှားမှု နောက်ပြန်သွားတာ ချောမွေ့လား။
+ဒီပုံစံကို ထပ်ပြင်မလား၊ Style အဖြစ်သိမ်းမလား၊ Skill အဖြစ်သိမ်းမလား မေးပြီး ရပ်ပါ။ Full export မလုပ်ပါနဲ့။ အတည်မပြုခင် reusable style သို့မဟုတ် skill အဖြစ် မသိမ်းပါနဲ့။
+```

@@ -1,0 +1,24 @@
+# TEST-EDIT · Speed Ramp · v1
+
+**Draft** · Copy the block below with one source video.
+
+```text
+TEST-EDIT 03-speed-ramp v1
+ပေးထားတဲ့ video တစ်ဖိုင်ကို ကိုယ်တိုင်ကြည့်ပြီး အသံရှိရင် နားထောင်ပါ။ Speed Ramp ပုံစံကို စမ်းကြည့်ဖို့ ၁၀ စက္ကန့် MP4 တစ်ဖိုင်ပဲ ထုတ်ပေးပါ။ SRT နဲ့ JSON ကို ကျွန်တော့်ဆီက မတောင်းပါနဲ့။ မူရင်းဖိုင် မပြောင်းပါနဲ့။
+
+အောက်ကအချိန်တွေက output timeline အတွက်ပါ။ မူရင်းထဲက အကောင်းဆုံးအပိုင်းတွေကို လိုက်ရွေးပါ။
+00–02s  အရှိန်မပြောင်းခင် ပုံမှန်လှုပ်ရှားမှုကို ပြပါ။
+02–05s  လှုပ်ရှားမှု မြန်လာတဲ့နေရာမှာ အရှိန်တင်ပါ။
+05–08s  အဓိကအခိုက်အတန့်ကို နှေးပြီး လှုပ်ရှားမှုပြီးချိန် ပုံမှန်ပြန်ထားပါ။
+08–10s  အရှိန်ကျပြီးနောက် ရလဒ်ကို ပြပါ။
+
+Story — Keep action setup, movement and landing in order. Identify candidate action lines for manual review.
+Picture — Mark anticipation, peak movement and impact on the footage. Ease from 100% to 250%, slow at the peak, then settle at 100%. Use 50% only when capture fps is at least twice timeline fps or after reviewing interpolation.
+Sound / text — Keep dialogue at normal speed. Place a soft movement accent at acceleration, align the impact sound to the landing and check for optical flow artifacts.
+
+Keep the source aspect ratio unless requested otherwise. Adapt beat boundaries for complete speech. Use only available footage, preserve meaning and use original or cleared audio. Do not invent shots, claims or dialogue. Do not force filler or loops if the source is too short.
+Render 03-speed-ramp-v1-preview.mp4 to private storage. Verify runtime within one frame of 10 seconds, review the joins and audio, then return the file, source ranges, actual effects and anything missing. If rendering or a defining effect is unavailable, clearly mark the test incomplete. A text plan alone is not a completed test.
+
+Review question — အရှိန်ပြောင်းချိန် လှုပ်ရှားမှု တုန်နေသလား။ Impact sound တိကျလား။
+ဒီပုံစံကို ထပ်ပြင်မလား၊ Style အဖြစ်သိမ်းမလား၊ Skill အဖြစ်သိမ်းမလား မေးပြီး ရပ်ပါ။ Full export မလုပ်ပါနဲ့။ အတည်မပြုခင် reusable style သို့မဟုတ် skill အဖြစ် မသိမ်းပါနဲ့။
+```
