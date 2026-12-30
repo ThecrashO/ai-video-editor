@@ -2,7 +2,7 @@
 
 ### Style အသစ်အတွက် အတည်ပြုချက် ၂ ဆင့်
 
-1. **Storyboard ပုံကို အတည်ပြုရင်** SFX နဲ့ BGM ပါတဲ့ ၁၀ စက္ကန့် Test MP4 ကိုပဲ ထုတ်ပါ။
+1. **Storyboard ပုံကို အတည်ပြုရင်** လိုအပ်သလို SFX ထည့်ထားပြီး BGM ပါတဲ့ ၁၀ စက္ကန့် Test MP4 ကိုပဲ ထုတ်ပါ။
 2. **Test MP4 ကြည့်ပြီး “ဒီဗားရှင်းကို Style အဖြစ် အတည်ပြုတယ်” လို့ ပြောမှ** အဲဒီဗားရှင်းကို `styles/` ထဲသိမ်းပြီး Style ရွေးစရာစာရင်းမှာ ထည့်ပါ။
 
 ပြင်ချင်ရင် Storyboard အသစ်ကို အရင်ပြပြီး Test ထပ်ထုတ်ပါ။ အတည်ပြုထားပြီးသား Style ကို မပြောင်းဘဲ ပြန်သုံးရင် Style အဖြစ် ထပ်မံအတည်ပြုစရာ မလိုပါ။
@@ -22,4 +22,4 @@
 
 ## Required sound check
 
-Every preview and final requires audible SFX + instrumental BGM. Prefer newly created original audio. Otherwise use only authorized local assets verified for this use, keep license and attribution records, and never promise zero claims. Duck music under speech. Check both layers by ear and report the cue time and music source. If either is missing, mark the edit incomplete. [Mix instructions](../skills/ai-video-editor/references/audio.md).
+Every preview and final requires instrumental BGM. SFX are optional. Start with no effects. Add a short, subtle cue only when it clarifies a key action, reveal or transition. Leave quiet gaps. Never loop ticks or beeps, or automatically accent each word, message, beat or cut. Treat style and storyboard cues as suggestions. Remove any cue whose absence makes no difference. Prefer newly created original audio. Otherwise use only authorized local assets verified for this use, keep license and attribution records, and never promise zero claims. Duck music under speech. Listen through the mix and report music source and actual SFX times, or “no SFX”. Missing BGM makes the edit incomplete. [Mix instructions](../skills/ai-video-editor/references/audio.md).
