@@ -12,6 +12,7 @@ Video တစ်ဖိုင်နဲ့ စမ်းချင်တဲ့ပု�
 | [Course / Podcast](06-course-podcast.md) | အသက်ရှူချိန် သဘာဝကျလား။ အဓိပ္ပာယ်ပြောင်းသွားသလား။ |
 | [Product Commercial](07-product-commercial.md) | အသံပိတ်ကြည့်ရင် အကျိုးကျေးဇူးကို မြင်နိုင်လား။ |
 | [Reverse Edit](08-reverse-edit.md) | အသံကို ရှေ့တိုင်းထားပြီး လှုပ်ရှားမှု နောက်ပြန်သွားတာ ချောမွေ့လား။ |
+| [Amber Motion Explainer](09-amber-motion-explainer.md) · Draft v1 | အနက်ရောင် motion graphic၊ amber line art၊ စကားနဲ့ကိုက်သော highlight စာတန်းနှင့် speaker cut က သဘာဝကျသလား။ (Not approved) |
 
 ## ကိုယ်ပိုင်အိုင်ဒီယာ စမ်းရန်
 
