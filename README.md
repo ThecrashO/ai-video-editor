@@ -16,7 +16,9 @@
 
 ပြင်ချင်ရင် Storyboard အသစ်ကို အရင်ပြပြီး Test ထပ်ထုတ်ပါ။ အတည်ပြုထားပြီးသား Style ကို မပြောင်းဘဲ ပြန်သုံးရင် Style အဖြစ် ထပ်မံအတည်ပြုစရာ မလိုပါ။
 
-### YouTube ကရတဲ့ Skill များ
+### Skill စမ်းသပ်ရန်
+
+[Higgsfield v1](prompts/skill-trials/higgsfield-v1.md) — Video နဲ့ Script ပေးပြီး `TEST-EDIT Higgsfield v1 Reel` (9:16) သို့မဟုတ် `TEST-EDIT Higgsfield v1 Motion` (16:9) လို့ ရွေးပါ။ Higgsfield ချိတ်ဆက်နည်းနဲ့ ၁၀ စက္ကန့် စမ်းသပ်နည်းကို လင့်ခ်မှာ ကြည့်နိုင်ပါတယ်။
 
 [Skill စမ်းသပ်နည်း](prompts/skill-trials/README.md) အတိုင်း Storyboard ပုံကို အရင်အတည်ပြုပါ။ SFX နဲ့ BGM ပါတဲ့ ၁၀ စက္ကန့် MP4 ကို ကြည့်ပြီး အဲဒီဗားရှင်းကို Skill အဖြစ် အတည်ပြုမှ `skills/` ထဲ ထည့်ပါ။
 
