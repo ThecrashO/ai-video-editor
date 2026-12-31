@@ -40,7 +40,7 @@
 
 Video မထုတ်ခင် ရိုက်ကွက်နဲ့ အချိန်ပါတဲ့ storyboard ပုံကို ဦးစွာ ပြပါ။ စာရင်းဇယားတစ်ခုတည်းနဲ့ မလုံလောက်ပါ။ [Storyboard လမ်းညွှန်](prompts/storyboard.md)
 
-[စမ်းသုံးရန် Prompt ၈ ခု](prompts/test-edit/README.md) · [AI အတွက် လမ်းညွှန်](skills/ai-video-editor/SKILL.md) · [Download ZIP](https://github.com/ThecrashO/ai-video-editor/archive/refs/heads/main.zip)
+[စမ်းသုံးရန် Prompts](prompts/test-edit/README.md) · [AI အတွက် လမ်းညွှန်](skills/ai-video-editor/SKILL.md) · [Download ZIP](https://github.com/ThecrashO/ai-video-editor/archive/refs/heads/main.zip)
 
 ## SFX + BGM
 
